@@ -72,6 +72,7 @@ ActiveRecord::Schema.define(version: 20160626182117) do
 
   create_table "measurement_types", force: :cascade do |t|
     t.string   "name"
+    t.string   "short_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -110,6 +111,8 @@ ActiveRecord::Schema.define(version: 20160626182117) do
     t.datetime "last_sign_in_at"
     t.inet     "current_sign_in_ip"
     t.inet     "last_sign_in_ip"
+    t.string   "first_name"
+    t.string   "family_name"
     t.datetime "created_at",                          null: false
     t.datetime "updated_at",                          null: false
   end

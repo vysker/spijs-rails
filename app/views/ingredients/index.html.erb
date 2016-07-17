@@ -1,0 +1,13 @@
+<div class="col-md-10">
+  <h1>Ingredienten</h1>
+  <table class="table table-striped">
+    <tr>
+      <th>Naam</th>
+    </tr>
+    <% @ingredients.each do |i| %>
+      <tr>
+        <td><%= i.name %></td>
+      </tr>
+    <% end %>
+  </table>
+</div>

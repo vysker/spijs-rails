@@ -20,21 +20,21 @@
     <a class="navbar-brand" href="#">Spijs</a>
     <ul class="nav navbar-nav">
       <li class="nav-item active">
-        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+        <a class="nav-link" href="/">Home <span class="sr-only">(current)</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="#">Recepten</a>
+        <a class="nav-link" href="/recipes">Recepten</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="#">Ingredienten</a>
+        <a class="nav-link" href="/ingredients">Ingredienten</a>
       </li>
       <% if user_signed_in? %>
         <li class="nav-item dropdown pull-xs-right">
           <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Dropdown</a>
           <div class="dropdown-menu">
-            <a class="dropdown-item" href="#">Account</a>
+            <a class="dropdown-item" href="/account">Account</a>
             <div class="dropdown-divider"></div>
-            <a class="dropdown-item" href="#"><%=t :login %></a>
+            <a class="dropdown-item" href="/users/sign_out"><%=t :login %></a>
           </div>
         </li>
       <% else %>
