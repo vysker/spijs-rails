@@ -3,10 +3,12 @@
   <table class="table table-striped">
     <tr>
       <th>Naam</th>
+      <th>Primaire meeteenheid</th>
     </tr>
     <% @ingredients.each do |i| %>
       <tr>
         <td><%= i.name %></td>
+        <td><%= i.measurement_type.name %></td>
       </tr>
     <% end %>
   </table>
