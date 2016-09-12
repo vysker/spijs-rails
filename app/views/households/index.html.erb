@@ -1,0 +1,29 @@
+<div class="col-md-10">
+  <h1>Huishoudens</h1>
+
+  <a href="/households/new" class="btn btn-primary">Nieuw huishouden aanmaken</a>
+  
+  <% unless @households.empty? %>
+  <table class="table table-striped">
+    <tr>
+      <th>Huishouden</th>
+      <th>Acties</th>
+    </tr>
+    <% @households.each do |h| %>
+      <tr>
+        <td><%= h.name %><% if @active_household_id == h.id %> (Actief)<% end %></td>
+        <td>
+          <%= link_to('Verlaten', leave_household_path(h.id), {:class => 'btn btn-secondary', :method => :post, :confirm => 'Weet u zeker dat u het huishouden wilt verlaten?'}) %>
+
+          <% if @active_household_id != h.id %>
+            <%= link_to('Zet op actief', set_active_household_path(h.id), {:class => 'btn btn-secondary', :method => :post}) %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+  <% else %>
+    <p>Geen huishoudens</p>
+  <% end %>
+
+</p>

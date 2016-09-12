@@ -1,0 +1,20 @@
+<div class="col-md-10">
+  <h1>Ingredienten</h1>
+
+  <%= form_for @ingredient, url: {action: 'create'} do |f| %>
+    <div class="field">
+      <%= f.label :name %><br />
+      <%= f.text_field :name, autofocus: true %>
+    </div>
+
+    <div class="field">
+      <%= f.label :measurement_type %><br />
+      <%= f.collection_select(:measurement_type_id, MeasurementType.all, :id, :name) %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Create" %>
+    </div>
+  <% end %>
+
+</div>

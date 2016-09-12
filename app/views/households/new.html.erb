@@ -1,0 +1,15 @@
+<div class="col-md-10">
+  <h1>Huishoudens</h1>
+
+  <%= form_for @household, url: {action: 'create'} do |f| %>
+    <div class="field">
+      <%= f.label :name %><br />
+      <%= f.text_field :name, autofocus: true %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Create" %>
+    </div>
+  <% end %>
+
+</div>
