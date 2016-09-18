@@ -1,0 +1,4 @@
+<div class="form-group">
+  <%= label_tag :ingredient %><br />
+  <%= collection_select(:ingredient, '', Ingredient.all, :id, :name, {}, {:class => 'form-control'}) %>
+</div>

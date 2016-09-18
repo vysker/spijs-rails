@@ -1,0 +1,21 @@
+<div class="col-md-10">
+  <h1>Recepten</h1>
+
+  <a href="/recipes/new" class="btn btn-primary">Nieuw recept toevoegen</a>
+  
+  <% unless @recipes.empty? %>
+  <table class="table table-striped">
+    <tr>
+      <th>Naam</th>
+    </tr>
+    <% @recipes.each do |i| %>
+      <tr>
+        <td><%= i.name %></td>
+      </tr>
+    <% end %>
+  </table>
+  <% else %>
+    <p>Er zijn nog geen recepten.</p>
+  <% end %>
+
+</div>

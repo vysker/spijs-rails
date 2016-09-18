@@ -2,18 +2,18 @@
   <h1>Ingredienten</h1>
 
   <%= form_for @ingredient, url: {action: 'create'} do |f| %>
-    <div class="field">
+    <div class="form-group">
       <%= f.label :name %><br />
-      <%= f.text_field :name, autofocus: true %>
+      <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
     </div>
 
-    <div class="field">
+    <div class="form-group">
       <%= f.label :measurement_type %><br />
-      <%= f.collection_select(:measurement_type_id, MeasurementType.all, :id, :name) %>
+      <%= f.collection_select(:measurement_type_id, MeasurementType.all, :id, :name, {}, {:class => 'form-control'}) %>
     </div>
 
-    <div class="actions">
-      <%= f.submit "Create" %>
+    <div class="actions form-group">
+      <%= f.submit "Ingredient toevoegen", {:class => 'btn btn-primary form-control'} %>
     </div>
   <% end %>
 

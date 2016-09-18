@@ -96,9 +96,13 @@ ActiveRecord::Schema.define(version: 20160907193526) do
     t.text     "description"
     t.string   "result_image"
     t.string   "instructions_image"
+    t.string   "external_reference"
     t.datetime "created_at",         null: false
     t.datetime "updated_at",         null: false
+    t.integer  "household_id"
   end
+
+  add_index "recipes", ["household_id"], name: "index_recipes_on_household_id", using: :btree
 
   create_table "users", force: :cascade do |t|
     t.string   "email",                  default: "", null: false
@@ -135,5 +139,6 @@ ActiveRecord::Schema.define(version: 20160907193526) do
   add_foreign_key "recipe_ingredients", "ingredients", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipe_ingredients", "measurement_types", on_update: :nullify, on_delete: :nullify
   add_foreign_key "recipe_ingredients", "recipes", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "recipes", "households", on_update: :cascade, on_delete: :cascade
   add_foreign_key "users", "households", column: "active_household", on_update: :cascade, on_delete: :nullify
 end

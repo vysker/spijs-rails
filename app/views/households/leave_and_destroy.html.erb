@@ -2,10 +2,10 @@
   <h1>Huishouden verlaten en verwijderen?</h1>
   <p>Als u op 'Ja' klikt, verlaat u het huishouden en wordt het huishouden verwijderd.</p>
 
-  <div class="field">
+  <div class="form-group">
     <%= link_to('Ja', leave_and_destroy_household_path(@household.id), {:class => 'btn btn-secondary', :method => :delete}) %>
   </div>
-  <div class="field">
+  <div class="form-group">
     <%= link_to('Nee', households_path, {:class => 'btn btn-secondary'}) %>
   </div>
 

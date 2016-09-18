@@ -5,8 +5,12 @@ class CreateRecipes < ActiveRecord::Migration
       t.text :description
       t.string :result_image
       t.string :instructions_image
+      t.string :external_reference
 
       t.timestamps null: false
     end
+
+    add_reference :recipes, :household, index: true
+    add_foreign_key :recipes, :households, on_update: :cascade, on_delete: :cascade
   end
 end

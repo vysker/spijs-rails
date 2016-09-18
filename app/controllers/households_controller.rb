@@ -77,7 +77,7 @@ class HouseholdsController < ApplicationController
 
   def leave_and_destroy
     if is_household_owner?(params[:id])
-      Household.destroy(params[:id])    
+      Household.destroy(params[:id])
       # Are the household_users properly cascaded?      
       flash[:notice] = 'U heeft het huishouden verlaten en verwijderd.'
     else
@@ -88,8 +88,8 @@ class HouseholdsController < ApplicationController
   end
 
   def set_active
-    if in_household(params[:household_id])
-      current_user.active_household = params[:household_id]
+    if in_household(params[:id])
+      current_user.active_household = params[:id]
       current_user.save
 
       flash[:notice] = 'Huishouden is op actief gezet.'

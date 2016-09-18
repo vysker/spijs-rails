@@ -13,7 +13,7 @@ class IngredientsController < ApplicationController
   end
 
   def create
-    @ingredient = Ingredient.new(params[:ingredient].merge(:household_id => current_user.active_household))
+    @ingredient = Ingredient.new(params[:ingredient])
 
     if @ingredient.save
       flash[:notice] = "#{@ingredient.name} is toegevoegd aan de lijst met ingredienten."
@@ -27,7 +27,7 @@ class IngredientsController < ApplicationController
   private
 
     def ingredient_params
-      params.require(:ingredient).permit(:name, :measurement_type_id, :household_id)
+      params.require(:ingredient).permit(:name, :measurement_type_id)
     end
 
 end
