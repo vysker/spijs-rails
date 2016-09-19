@@ -1,0 +1,17 @@
+<div class="col-md-10">
+  <h1><%= @recipe.name %></h1>
+  <p><%= @recipe.description %></p>
+
+  <%= link_to('Wijzigen', edit_recipe_path(r.id), {:class => 'btn btn-info', :method => 'get'}) %>
+  <%= link_to('Verwijderen', recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete'}) %>
+
+  <!-- untested -->
+  <% unless @ingredients.empty? %>
+    <ul>
+      <%= @ingredients.each do |ing| %>
+        <li><%= ing.ingredient.name %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+</div>

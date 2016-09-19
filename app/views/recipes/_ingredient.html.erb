@@ -1,4 +1,4 @@
 <div class="form-group">
   <%= label_tag :ingredient %><br />
-  <%= collection_select(:ingredient, '', Ingredient.all, :id, :name, {}, {:class => 'form-control'}) %>
+  <%= collection_select(:ingredients, '', Ingredient.all, :id, :name, {:prompt => 'Kies een ingredient', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control'}) %>
 </div>

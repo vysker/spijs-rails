@@ -7,10 +7,17 @@
   <table class="table table-striped">
     <tr>
       <th>Naam</th>
+      <th>Omschrijving</th>
+      <th>Acties</th>
     </tr>
-    <% @recipes.each do |i| %>
+    <% @recipes.each do |r| %>
       <tr>
-        <td><%= i.name %></td>
+        <td><%= r.name %></td>
+        <td><%= r.description %></td>
+        <td>
+          <%= link_to('Wijzigen', edit_recipe_path(r.id), {:class => 'btn btn-info', :method => 'get'}) %>
+          <%= link_to('Verwijderen', recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}) %>
+        </td>
       </tr>
     <% end %>
   </table>

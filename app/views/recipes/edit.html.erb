@@ -1,0 +1,35 @@
+<div class="col-md-10">
+  <h1>Recepten</h1>
+
+  <%= form_for @recipe, url: {action: 'update'} do |f| %>
+    <div class="form-group">
+      <%= f.label :name %><br />
+      <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description %><br />
+      <%= f.text_field :description, {:class => 'form-control'} %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :external_reference %><br />
+      <%= f.text_field :external_reference, {:class => 'form-control'} %>
+    </div>
+
+    <% @ingredients.each do |ingredient| %>
+      <%= render partial: 'ingredient', locals: {selection: ingredient.ingredient_id} %>
+    <% end %>
+
+    <div id="new-ingredient-field" hidden><%= render partial: 'ingredient' %></div>
+
+    <div class="form-group">
+      <a href="#" id="add-ingredient" class="btn btn-secondary form-control">Voeg ingredient toe</a>
+    </div>
+
+    <div class="actions form-group">
+      <%= f.submit "Recept bijwerken", class: 'btn btn-primary form-control' %>
+    </div>
+  <% end %>
+
+</div>
