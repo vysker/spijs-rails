@@ -1,7 +1,7 @@
 <div class="col-md-10">
   <h1>Recepten</h1>
 
-  <%= form_for @recipe, url: {action: 'update'} do |f| %>
+  <%= form_for @recipe, url: {action: 'update'}, html: {multipart: true} do |f| %>
     <div class="form-group">
       <%= f.label :name %><br />
       <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
@@ -11,6 +11,8 @@
       <%= f.label :description %><br />
       <%= f.text_field :description, {:class => 'form-control'} %>
     </div>
+
+    <%= render partial: 'result', locals: {image: @recipe.result_image} %>    
 
     <div class="form-group">
       <%= f.label :external_reference %><br />
@@ -25,6 +27,16 @@
 
     <div class="form-group">
       <a href="#" id="add-ingredient" class="btn btn-secondary form-control">Voeg ingredient toe</a>
+    </div>
+
+    <% @steps.each do |step| %>
+      <%= render partial: 'step', locals: {text: step.text} %>
+    <% end %>
+
+    <div id="new-step-field" hidden><%= render partial: 'step' %></div>
+
+    <div class="form-group">
+      <a href="#" id="add-step" class="btn btn-secondary form-control">Voeg stap toe</a>
     </div>
 
     <div class="actions form-group">

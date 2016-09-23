@@ -3,4 +3,6 @@ class Recipe < ActiveRecord::Base
   has_many :ingredients
 
   validates :name, presence: true
+
+  mount_uploader :result_image, RecipeResultUploader
 end

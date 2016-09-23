@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160907193526) do
+ActiveRecord::Schema.define(version: 20160919151437) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -91,6 +91,16 @@ ActiveRecord::Schema.define(version: 20160907193526) do
   add_index "recipe_ingredients", ["recipe_id", "ingredient_id"], name: "index_recipe_ingredients_on_recipe_id_and_ingredient_id", unique: true, using: :btree
   add_index "recipe_ingredients", ["recipe_id"], name: "index_recipe_ingredients_on_recipe_id", using: :btree
 
+  create_table "recipe_steps", force: :cascade do |t|
+    t.integer  "step"
+    t.text     "text"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer  "recipe_id"
+  end
+
+  add_index "recipe_steps", ["recipe_id"], name: "index_recipe_steps_on_recipe_id", using: :btree
+
   create_table "recipes", force: :cascade do |t|
     t.string   "name"
     t.text     "description"
@@ -139,6 +149,7 @@ ActiveRecord::Schema.define(version: 20160907193526) do
   add_foreign_key "recipe_ingredients", "ingredients", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipe_ingredients", "measurement_types", on_update: :nullify, on_delete: :nullify
   add_foreign_key "recipe_ingredients", "recipes", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "recipe_steps", "recipes", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipes", "households", on_update: :cascade, on_delete: :cascade
   add_foreign_key "users", "households", column: "active_household", on_update: :cascade, on_delete: :nullify
 end

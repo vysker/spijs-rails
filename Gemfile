@@ -26,6 +26,10 @@ gem 'jbuilder', '~> 2.0'
 gem 'sdoc', '~> 0.4.0', group: :doc
 # Twitter Bootstrap for styling (https://github.com/twbs/bootstrap-rubygem)
 gem 'bootstrap', '~> 4.0.0.alpha3'
+# Upload images with CarrierWave
+gem 'carrierwave'
+# Process uploaded images with MiniMagick
+gem 'mini_magick'
 
 # Use Devise for authentication
 gem 'devise'

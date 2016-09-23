@@ -1,0 +1,7 @@
+<div class="form-group">
+  <%= label_tag :step %><br />
+  <div class="input-group">
+    <%= text_area_tag 'steps[]', (defined? text) ? text : '', {:class => 'form-control'} %>
+    <a href="#" class="btn btn-danger input-group-addon" title="Verwijder stap" name="remove-step">Verwijder</a>
+  </div>
+</div>

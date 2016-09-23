@@ -1,0 +1,10 @@
+<div class="form-group">
+  <%= label_tag :result_image %><br />
+  <%= file_field_tag :result_image %>
+
+  <% if image %>
+    <%= image_tag image.url %>
+    <%= label_tag :remove_image %>
+    <%= check_box_tag :remove_image %>
+  <% end %>
+</div>
