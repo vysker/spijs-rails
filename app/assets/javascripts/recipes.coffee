@@ -4,16 +4,26 @@
 
 $(document).ready ->
   # Adds a new ingredient field
-  $('#add-ingredient').click ->
+  $('#add-ingredient').click (e) ->
+    e.preventDefault();
     $($('#new-ingredient-field').html()).insertBefore($('#new-ingredient-field'));
-  # Adds a new step field
-  $('#add-step').click ->
-    $($('#new-step-field').html()).insertBefore($('#new-step-field'));
   # Removes ingredient field
   $('a[name="remove-ingredient"]').click (e) ->
     e.preventDefault();
     $(this).parent().parent().remove();
+  # Adds a new step field
+  $('#add-step').click (e) ->
+    e.preventDefault();
+    $($('#new-step-field').html()).insertBefore($('#new-step-field'));
   # Removes step field
   $('a[name="remove-step"]').click (e) ->
+    e.preventDefault();
+    $(this).parent().parent().remove();
+  # Adds a new tag field
+  $('#add-tag').click (e) ->
+    e.preventDefault();
+    $($('#new-tag-field').html()).insertBefore($('#new-tag-field'));
+  # Removes tag field
+  $('a[name="remove-tag"]').click (e) ->
     e.preventDefault();  
     $(this).parent().parent().remove();

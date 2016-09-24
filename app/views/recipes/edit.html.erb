@@ -1,5 +1,5 @@
 <div class="col-md-10">
-  <h1>Recepten</h1>
+  <h1>Recept wijzigen</h1>
 
   <%= form_for @recipe, url: {action: 'update'}, html: {multipart: true} do |f| %>
     <div class="form-group">
@@ -39,9 +39,26 @@
       <a href="#" id="add-step" class="btn btn-secondary form-control">Voeg stap toe</a>
     </div>
 
+    <% unless household_tags.empty? %>
+
+      <% @tags.each do |tag| %>
+        <%= render partial: 'tag', locals: {selection: tag.id} %>
+      <% end %>
+
+      <div id="new-tag-field" hidden><%= render partial: 'tag' %></div>
+
+    <% else %>
+      <p>Om tags toe te voegen aan een recept, moet u eerst tags aanmaken.</p>
+    <% end %>
+
+    <div class="form-group">
+      <a href="#" id="add-tag" class="btn btn-secondary form-control <%= (household_tags.empty?) ? 'disabled' : '' %>" <%= (household_tags.empty?) ? 'disabled' : '' %>>Voeg tag toe</a>
+    </div>
+
     <div class="actions form-group">
       <%= f.submit "Recept bijwerken", class: 'btn btn-primary form-control' %>
     </div>
+
   <% end %>
 
 </div>

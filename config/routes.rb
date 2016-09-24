@@ -4,10 +4,7 @@ Rails.application.routes.draw do
 
   resources :recipes
   resources :ingredients
-
-  # post 'households/:household_id/set_active' => 'households#set_active'
-  # post 'households/:household_id/join' => 'households#join'
-  # post 'households/:household_id/leave' => 'households#leave'
+  resources :tags
   
   resources :households do
     member do

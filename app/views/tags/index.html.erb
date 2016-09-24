@@ -1,0 +1,26 @@
+<div class="col-md-10">
+  <h1>Tags</h1>
+
+  <a href="/tags/new" class="btn btn-primary">Nieuwe tag toevoegen</a>
+  
+  <% unless @tags.empty? %>
+  <table class="table table-striped">
+    <tr>
+      <th>Naam</th>
+      <th>Acties</th>
+    </tr>
+    <% @tags.each do |t| %>
+      <tr>
+        <td><%= t.name %></td>
+        <td>
+          <%= link_to('Wijzigen', edit_tag_path(t.id), {:class => 'btn btn-info', :method => 'get'}) %>
+          <%= link_to('Verwijderen', tag_path(t.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{t.name} wilt verwijderen?"}}) %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+  <% else %>
+    <p>Er zijn nog geen tags.</p>
+  <% end %>
+
+</div>

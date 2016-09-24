@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160919151437) do
+ActiveRecord::Schema.define(version: 20160924220813) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -101,11 +101,20 @@ ActiveRecord::Schema.define(version: 20160919151437) do
 
   add_index "recipe_steps", ["recipe_id"], name: "index_recipe_steps_on_recipe_id", using: :btree
 
+  create_table "recipe_tags", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer  "recipe_id"
+    t.integer  "tag_id"
+  end
+
+  add_index "recipe_tags", ["recipe_id"], name: "index_recipe_tags_on_recipe_id", using: :btree
+  add_index "recipe_tags", ["tag_id"], name: "index_recipe_tags_on_tag_id", using: :btree
+
   create_table "recipes", force: :cascade do |t|
     t.string   "name"
     t.text     "description"
     t.string   "result_image"
-    t.string   "instructions_image"
     t.string   "external_reference"
     t.datetime "created_at",         null: false
     t.datetime "updated_at",         null: false
@@ -113,6 +122,15 @@ ActiveRecord::Schema.define(version: 20160919151437) do
   end
 
   add_index "recipes", ["household_id"], name: "index_recipes_on_household_id", using: :btree
+
+  create_table "tags", force: :cascade do |t|
+    t.string   "name"
+    t.datetime "created_at",   null: false
+    t.datetime "updated_at",   null: false
+    t.integer  "household_id"
+  end
+
+  add_index "tags", ["household_id"], name: "index_tags_on_household_id", using: :btree
 
   create_table "users", force: :cascade do |t|
     t.string   "email",                  default: "", null: false
@@ -150,6 +168,9 @@ ActiveRecord::Schema.define(version: 20160919151437) do
   add_foreign_key "recipe_ingredients", "measurement_types", on_update: :nullify, on_delete: :nullify
   add_foreign_key "recipe_ingredients", "recipes", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipe_steps", "recipes", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "recipe_tags", "recipes", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "recipe_tags", "tags", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipes", "households", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "tags", "households", on_update: :cascade, on_delete: :cascade
   add_foreign_key "users", "households", column: "active_household", on_update: :cascade, on_delete: :nullify
 end

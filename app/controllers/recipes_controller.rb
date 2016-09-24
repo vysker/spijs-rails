@@ -25,18 +25,21 @@ class RecipesController < ApplicationController
 
   def create
     Recipe.transaction do
-      @recipe = Recipe.new(recipe_params)
-      @recipe.household_id = current_user.active_household
+      @recipe = Recipe.new(recipe_params.merge(:household_id => current_user.active_household))
 
       if @recipe.save
-        ingredients = params[:ingredient]
-        ingredients.each do |ingredient|
-          RecipeIngredient.create(recipe_id: @recipe.id, ingredient_id: ingredient)
+        ingredients = params[:ingredients]
+        if ingredients
+          ingredients.each do |ingredient|
+            RecipeIngredient.create(recipe_id: @recipe.id, ingredient_id: ingredient)
+          end
         end
 
         steps = params[:steps]
-        steps.each_with_index do |step, index|
-          RecipeStep.create(recipe_id: @recipe.id, step: index + 1, text: step)
+        if steps
+          steps.each_with_index do |step, index|
+            RecipeStep.create(recipe_id: @recipe.id, step: index + 1, text: step)
+          end
         end
       else
         flash[:error] = 'Er is iets mis gegaan bij het aanmaken van het recept.'
@@ -56,6 +59,7 @@ class RecipesController < ApplicationController
     @recipe = Recipe.find(params[:id])
     @ingredients = RecipeIngredient.where(recipe_id: params[:id])
     @steps = RecipeStep.where(recipe_id: params[:id])
+    @tags = RecipeTag.where(recipe_id: params[:id])
     render template: 'recipes/edit'
   end
 
@@ -70,36 +74,62 @@ class RecipesController < ApplicationController
         @recipe.save!
 
         # Handle ingredients
-        old_ingredients = RecipeIngredient.where(recipe_id: @recipe.id).map(&:ingredient_id) # Get ingredient_ids only
         new_ingredients = Array.wrap(params[:ingredients]).reject!(&:empty?)
+        unless new_ingredients.empty?
+          old_ingredients = RecipeIngredient.where(recipe_id: @recipe.id).map(&:ingredient_id) # Get ingredient_ids only
 
-        # Left join ingredients, i.e. get ingredients that are no longer in the recipe
-        obsolete_ingredients = old_ingredients - new_ingredients
-        # Right join ingredients, i.e. get ingredients that are new to the recipe
-        added_ingredients = new_ingredients - old_ingredients
+          # Left join ingredients, i.e. get ingredients that are no longer in the recipe
+          obsolete_ingredients = old_ingredients - new_ingredients
+          # Right join ingredients, i.e. get ingredients that are new to the recipe
+          added_ingredients = new_ingredients - old_ingredients
+          # Get rid of any dupes
+          added_ingredients.uniq!
 
-        # Destroy obsolete ingredients
-        RecipeIngredient.where(recipe_id: @recipe.id, ingredient_id: obsolete_ingredients).destroy_all
+          # Destroy obsolete ingredients
+          RecipeIngredient.where(recipe_id: @recipe.id, ingredient_id: obsolete_ingredients).destroy_all
 
-        added_ingredients_insert = []
-        added_ingredients.each { |i| added_ingredients_insert.push({recipe_id: @recipe.id, ingredient_id: i}) }
-        RecipeIngredient.create(added_ingredients_insert)
+          added_ingredients_insert = []
+          added_ingredients.each { |i| added_ingredients_insert.push({recipe_id: @recipe.id, ingredient_id: i}) }
+          RecipeIngredient.create(added_ingredients_insert)
+        end
 
         # Handle steps
         steps = Array.wrap(params[:steps]).reject!(&:empty?)
-        @steps = RecipeStep.where(recipe_id: @recipe.id)
+        unless steps.empty?
+          @steps = RecipeStep.where(recipe_id: @recipe.id)
 
-        steps.each_with_index do |step, index|
-          if @steps[index]
-            @steps[index].text = step
-            @steps[index].save
-          else
-            RecipeStep.create(recipe_id: @recipe.id, step: index + 1, text: step)
+          steps.each_with_index do |step, index|
+            if @steps[index]
+              @steps[index].text = step
+              @steps[index].save
+            else
+              RecipeStep.create(recipe_id: @recipe.id, step: index + 1, text: step)
+            end
+          end
+
+          if @steps.length > steps.length
+            RecipeStep.where(recipe_id: @recipe.id).where('step > ?', @steps.length - (@steps.length - steps.length)).destroy_all
           end
         end
 
-        if @steps.length > steps.length
-          RecipeStep.where(recipe_id: @recipe.id).where('step > ?', @steps.length - (@steps.length - steps.length)).destroy_all
+        # Handle tags
+        new_tags = Array.wrap(params[:tags].reject!(&:empty?))
+        unless new_tags.empty?
+          old_tags = RecipeTag.where(recipe_id: @recipe.id).map(&:tag_id) # Get tag_ids only
+
+          # Left join tags, i.e. get tags that are no longer in the recipe
+          obsolete_tags = old_tags - new_tags
+          # Right join tags, i.e. get tags that are new to the recipe
+          added_tags = new_tags - old_tags
+          # Get rid of any dupes
+          added_tags.uniq!
+
+          # Destroy obsolete tags
+          RecipeTag.where(recipe_id: @recipe.id, tag_id: obsolete_tags).destroy_all
+
+          added_tags_insert = []
+          added_tags.each { |i| added_tags_insert.push({recipe_id: @recipe.id, tag_id: i}) }
+          RecipeTag.create(added_tags_insert)
         end
       end
 

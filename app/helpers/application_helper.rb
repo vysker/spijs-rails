@@ -24,4 +24,8 @@ module ApplicationHelper
     return css_class
   end
 
+  def household_tags
+    Tag.where(household_id: current_user.active_household)
+  end
+
 end
