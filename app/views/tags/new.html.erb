@@ -1,15 +1,12 @@
-<div class="col-md-10">
-  <h1>Nieuwe tag</h1>
+<h1>Nieuwe tag</h1>
 
-  <%= form_for @tag, url: {action: 'create'} do |f| %>
-    <div class="form-group">
-      <%= f.label :name %><br />
-      <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
-    </div>
+<%= form_for @tag, url: {action: 'create'} do |f| %>
+  <div class="form-group">
+    <%= f.label :name %><br />
+    <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
+  </div>
 
-    <div class="actions form-group">
-      <%= f.submit "Tag toevoegen", {:class => 'btn btn-primary form-control'} %>
-    </div>
-  <% end %>
-
-</div>
+  <div class="actions form-group">
+    <%= f.submit "Tag toevoegen", {:class => 'btn btn-primary form-control'} %>
+  </div>
+<% end %>

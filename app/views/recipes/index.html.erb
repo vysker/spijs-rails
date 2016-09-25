@@ -1,28 +1,25 @@
-<div class="col-md-10">
-  <h1>Recepten</h1>
+<h1>Recepten</h1>
 
-  <a href="/recipes/new" class="btn btn-primary">Nieuw recept toevoegen</a>
-  
-  <% unless @recipes.empty? %>
-  <table class="table table-striped">
+<a href="/recipes/new" class="btn btn-primary">Nieuw recept toevoegen</a>
+
+<% unless @recipes.empty? %>
+<table class="table table-striped">
+  <tr>
+    <th>Naam</th>
+    <th>Omschrijving</th>
+    <th>Acties</th>
+  </tr>
+  <% @recipes.each do |r| %>
     <tr>
-      <th>Naam</th>
-      <th>Omschrijving</th>
-      <th>Acties</th>
+      <td><%= r.name %></td>
+      <td><%= r.description %></td>
+      <td>
+        <%= link_to('Wijzigen', edit_recipe_path(r.id), {:class => 'btn btn-info', :method => 'get'}) %>
+        <%= link_to('Verwijderen', recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}}) %>
+      </td>
     </tr>
-    <% @recipes.each do |r| %>
-      <tr>
-        <td><%= r.name %></td>
-        <td><%= r.description %></td>
-        <td>
-          <%= link_to('Wijzigen', edit_recipe_path(r.id), {:class => 'btn btn-info', :method => 'get'}) %>
-          <%= link_to('Verwijderen', recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}}) %>
-        </td>
-      </tr>
-    <% end %>
-  </table>
-  <% else %>
-    <p>Er zijn nog geen recepten.</p>
   <% end %>
-
-</div>
+</table>
+<% else %>
+  <p>Er zijn nog geen recepten.</p>
+<% end %>

@@ -1,6 +1,7 @@
 <div class="form-group">
-  <%= label_tag :step %><br />
+  <%= label_tag :step, '', {:class => 'sr-only'} %>
   <div class="input-group">
+    <div class="input-group-addon"><%= t(:step) %></div>
     <%= text_area_tag 'steps[]', (defined? text) ? text : '', {:class => 'form-control'} %>
     <a href="#" class="btn btn-danger input-group-addon" title="Verwijder stap" name="remove-step">Verwijder</a>
   </div>

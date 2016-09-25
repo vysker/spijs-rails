@@ -25,11 +25,16 @@ gem 'jbuilder', '~> 2.0'
 # bundle exec rake doc:rails generates the API under doc/api.
 gem 'sdoc', '~> 0.4.0', group: :doc
 # Twitter Bootstrap for styling (https://github.com/twbs/bootstrap-rubygem)
-gem 'bootstrap', '~> 4.0.0.alpha3'
+gem 'bootstrap', '~> 4.0.0.alpha4'
 # Upload images with CarrierWave
 gem 'carrierwave'
 # Process uploaded images with MiniMagick
 gem 'mini_magick'
+
+# Tether for Bootstrap tooltip and popover positioning
+source 'https://rails-assets.org' do
+  gem 'rails-assets-tether', '>= 1.1.0'
+end
 
 # Use Devise for authentication
 gem 'devise'

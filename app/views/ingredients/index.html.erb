@@ -1,18 +1,16 @@
-<div class="col-md-10">
-  <h1>Ingredienten</h1>
+<h1>Ingredienten</h1>
 
-  <a href="/ingredients/new" class="btn btn-primary">Nieuw ingredient toevoegen</a>
-  
-  <table class="table table-striped">
+<a href="/ingredients/new" class="btn btn-primary">Nieuw ingredient toevoegen</a>
+
+<table class="table table-striped">
+  <tr>
+    <th>Naam</th>
+    <th>Primaire meeteenheid</th>
+  </tr>
+  <% @ingredients.each do |i| %>
     <tr>
-      <th>Naam</th>
-      <th>Primaire meeteenheid</th>
+      <td><%= i.name %></td>
+      <td><%= i.measurement_type.name %></td>
     </tr>
-    <% @ingredients.each do |i| %>
-      <tr>
-        <td><%= i.name %></td>
-        <td><%= i.measurement_type.name %></td>
-      </tr>
-    <% end %>
-  </table>
-</div>
+  <% end %>
+</table>

@@ -1,10 +1,14 @@
-<div class="form-group">
-  <%= label_tag :result_image %><br />
-  <%= file_field_tag :result_image %>
-
+<div class="col-md-12">
   <% if image %>
-    <%= image_tag image.url %>
-    <%= label_tag :remove_image %>
-    <%= check_box_tag :remove_image %>
+      <%= image_tag image.url, {:class => 'result-image'} %>
+    </div>
+    <div class="col-md-12">
+      <%= label_tag :remove_image %>
+      <%= check_box_tag :remove_image %>
   <% end %>
+</div>
+
+<div class="col-md-12">  
+  <%= label_tag :result_image, {}, {:class => 'sr-only'} %>
+  <%= file_field_tag :result_image %>
 </div>

@@ -1,6 +1,7 @@
 <div class="form-group">
-  <%= label_tag :tag %><br />
+  <%= label_tag :tag, '', {:class => 'sr-only'} %>
   <div class="input-group">
+    <div class="input-group-addon"><%= t(:tag) %></div>
     <%= collection_select(:tags, '', household_tags, :id, :name, {:prompt => 'Kies een tag', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control'}) %>
     <a href="#" class="btn btn-danger input-group-addon" title="Verwijder tag" name="remove-tag">Verwijder</a>
   </div>
