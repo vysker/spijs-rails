@@ -2,6 +2,30 @@
 // They will automatically be included in application.css.
 // You can use Sass (SCSS) here: http://sass-lang.com/
 
+table.recipes td {
+  height: 100px;
+}
+
+table.recipes td.description {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+table.recipes td.actions {
+  width: 130px;
+}
+
+table.recipes td.actions .view {
+  width: 94%;
+  margin-top: 5px;
+}
+
+.result-image-cell {
+  width: 100px;
+}
+
 .result-image {
   width: 100%;
   height: auto;
@@ -12,6 +36,11 @@
 }
 
 @media (max-width: 544px) {
+  table.recipes th.description,
+  table.recipes td.description {
+    display: none;
+  }  
+
   .name-and-description .col-md-6:nth-child(2) {
     margin-top: 15px;
   }

@@ -3,19 +3,26 @@
 <a href="/recipes/new" class="btn btn-primary">Nieuw recept toevoegen</a>
 
 <% unless @recipes.empty? %>
-<table class="table table-striped">
+<table class="table table-striped table-hover recipes">
   <tr>
+    <th>Voorbeeld</th>
     <th>Naam</th>
-    <th>Omschrijving</th>
+    <th class="description">Omschrijving</th>
     <th>Acties</th>
   </tr>
   <% @recipes.each do |r| %>
     <tr>
+      <td class="result-image-cell">
+        <% if r.result_image %>
+          <%= image_tag r.result_image.url(:thumb), {:class => 'result-image'} %>
+        <% end %>
+      </td>
       <td><%= r.name %></td>
-      <td><%= r.description %></td>
-      <td>
-        <%= link_to('Wijzigen', edit_recipe_path(r.id), {:class => 'btn btn-info', :method => 'get'}) %>
-        <%= link_to('Verwijderen', recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}}) %>
+      <td class="description"><%= r.description %></td>
+      <td class="actions">
+        <%= link_to(fa_icon('pencil'), edit_recipe_path(r.id), {:class => 'btn btn-success'}) %>
+        <%= link_to(fa_icon('times'), recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}}) %>
+        <%= link_to(fa_icon('eye'), recipe_path(r.id), {:class => 'btn btn-info btn-block view'}) %>
       </td>
     </tr>
   <% end %>
