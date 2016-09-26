@@ -14,7 +14,9 @@ class RecipesController < ApplicationController
       redirect_to '/recipes'
     end
 
-    @ingredients = RecipeIngredient.where(recipe_id: @recipe.id)
+    @ingredients = RecipeIngredient.includes(:measurement_type).where(recipe_id: @recipe.id)
+    @tags = RecipeTag.includes(:tag).where(recipe_id: @recipe.id)
+    @steps = RecipeStep.where(recipe_id: @recipe.id)
     render template: 'recipes/show'
   end
 

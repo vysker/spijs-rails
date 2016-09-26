@@ -1,3 +1,3 @@
 class MeasurementType < ActiveRecord::Base
-  belongs_to :household
+  has_many :recipe_ingredient
 end

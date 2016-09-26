@@ -24,15 +24,29 @@ table.recipes td.actions .view {
 
 .result-image-cell {
   width: 100px;
+
+  .result-image {
+    width: 100%;
+    height: auto;
+  }
 }
 
-.result-image {
-  width: 100%;
-  height: auto;
+.show_recipe {
+  .result-image {
+    width: 100%;
+    height: auto;
+  }
 }
 
-.tags .col-xs-6:not(:nth-child(1)):not(:nth-child(2)) {
-  margin-top: 15px;
+.edit_recipe {
+  .result-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .tags .col-xs-6:not(:nth-child(1)):not(:nth-child(2)) {
+    margin-top: 15px;
+  }
 }
 
 @media (max-width: 544px) {
@@ -41,11 +55,24 @@ table.recipes td.actions .view {
     display: none;
   }  
 
-  .name-and-description .col-md-6:nth-child(2) {
-    margin-top: 15px;
+  .show_recipe {
+    h1 {
+      word-break: break-word;
+    }
+
+    .content {
+      margin-top: 15px;
+    }
   }
-  .ingredients input[name="ingredient_amounts[]"],
-  .ingredients select[name="measurement_types[]"] {
-    margin-top: 15px;
+
+  .edit_recipe {
+    .name-and-description .col-md-6:nth-child(2) {
+      margin-top: 15px;
+    }
+
+    .ingredients input[name="ingredient_amounts[]"],
+    .ingredients select[name="measurement_types[]"] {
+      margin-top: 15px;
+    }
   }
 }

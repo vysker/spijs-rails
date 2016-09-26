@@ -1,14 +1,41 @@
-<h1><%= @recipe.name %></h1>
-<p><%= @recipe.description %></p>
+<div class="show_recipe">
+  <div class="col-md-4">
+    <%= image_tag @recipe.result_image.url, {:class => 'result-image'} %>
+  </div>
 
-<%= link_to('Wijzigen', edit_recipe_path(r.id), {:class => 'btn btn-info', :method => 'get'}) %>
-<%= link_to('Verwijderen', recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete'}) %>
+  <div class="col-md-8 content">
+    <h2 class="h2"><%= @recipe.name %></h2>
+    <p class="text-justify"><%= @recipe.description %></p>
 
-<!-- untested -->
-<% unless @ingredients.empty? %>
-  <ul>
-    <%= @ingredients.each do |ing| %>
-      <li><%= ing.ingredient.name %></li>
+    <% unless @ingredients.empty? %>
+      <h3 class="h3">Ingredienten</h3>
+      <dl class="row">
+        <% @ingredients.each do |ingredient| %>
+          <dt class="col-sm-2"><%= ingredient.ingredient.name %></dt>
+          <dd class="col-sm-10"><%= ingredient.amount %> <%= ingredient.measurement_type.name %></dd>
+        <% end %>
+      </dl>
     <% end %>
-  </ul>
-<% end %>
+
+    <% unless @tags.empty? %>
+      <h3 class="h3">Tags</h3>
+      <% @tags.each do |tag| %>
+        <span class="tag tag-default"><%= tag.tag.name %></span>
+      <% end %>
+    <% end %>
+
+    <hr>
+
+    <% unless @steps.empty? %>
+      <h3 class="h3">Bereidingswijze</h3>
+      <dl class="row">
+        <% @steps.each_with_index do |step, index| %>
+          <dt class="col-sm-2">Stap <%= (index + 1) %></dt>
+          <dd class="col-sm-10"><%= step.text %></dd>
+        <% end %>
+      </dl>
+    <% else %>
+      <p>Dit recept heeft geen stappen.</p>
+    <% end %>
+  </div>
+</div>
