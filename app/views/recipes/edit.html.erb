@@ -7,7 +7,7 @@
     </div>
   </div>
 
-  <div class="col-sm-12 col-xl-8">
+  <div class="col-sm-12 col-xl-8 name-and-description">
     <div class="form-group row">
       <div class="col-md-6">
         <%= f.label :name, {:class => 'sr-only'} %>
@@ -35,7 +35,9 @@
     </div>
 
     <div class="form-group row">
-      <div class="col-md-6">
+      <div class="col-lg-6 col-xs-12 ingredients">
+        <strong>Ingredienten</strong>
+
         <% @ingredients.each do |ingredient| %>
           <%= render partial: 'ingredient', locals: {selection: ingredient.ingredient_id} %>
         <% end %>
@@ -43,31 +45,36 @@
         <div id="new-ingredient-field" hidden><%= render partial: 'ingredient' %></div>
 
         <div class="form-group">
-          <a href="#" id="add-ingredient" class="btn btn-secondary form-control">Voeg ingredient toe</a>
+          <a href="#" id="add-ingredient" class="btn btn-outline-success form-control">Voeg ingredient toe</a>
         </div>
       </div>
 
-      <div class="col-md-6">
+      <div class="col-lg-6 col-xs-12">
+        <strong>Tags</strong>
         <% unless household_tags.empty? %>
 
-          <% @tags.each do |tag| %>
-            <%= render partial: 'tag', locals: {selection: tag.id} %>
-          <% end %>
+          <div class="form-group row tags">
+            <% @tags.each do |tag| %>
+              <%= render partial: 'tag', locals: {selection: tag.id} %>
+            <% end %>
 
-          <div id="new-tag-field" hidden><%= render partial: 'tag' %></div>
+            <div id="new-tag-field" hidden><%= render partial: 'tag' %></div>
+          </div>
 
         <% else %>
           <p>Om tags toe te voegen aan een recept, moet u eerst tags aanmaken.</p>
         <% end %>
 
         <div class="form-group">
-          <a href="#" id="add-tag" class="btn btn-secondary form-control <%= (household_tags.empty?) ? 'disabled' : '' %>" <%= (household_tags.empty?) ? 'disabled' : '' %>>Voeg tag toe</a>
+          <a href="#" id="add-tag" class="btn btn-outline-info form-control <%= (household_tags.empty?) ? 'disabled' : '' %>" <%= (household_tags.empty?) ? 'disabled' : '' %>>Voeg tag toe</a>
         </div>
       </div>
     </div>
 
     <div class="form-group row">
       <div class="col-md-12">
+        <strong>Stappen</strong>
+
         <% @steps.each do |step| %>
           <%= render partial: 'step', locals: {text: step.text} %>
         <% end %>
@@ -75,13 +82,13 @@
         <div id="new-step-field" hidden><%= render partial: 'step' %></div>
 
         <div class="form-group">
-          <a href="#" id="add-step" class="btn btn-secondary form-control">Voeg stap toe</a>
+          <a href="#" id="add-step" class="btn btn-outline-primary form-control">Voeg stap toe</a>
         </div>
       </div>
     </div>
 
     <div class="form-group">
-      <%= f.submit "Recept bijwerken", class: 'btn btn-primary form-control' %>
+      <%= f.submit "Recept bijwerken", class: 'btn btn-primary btn-lg btn-block' %>
     </div>
   </div>
 

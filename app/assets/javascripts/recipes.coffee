@@ -4,26 +4,27 @@
 
 $(document).ready ->
   # Adds a new ingredient field
-  $('#add-ingredient').click (e) ->
+  $(document).on 'click', '#add-ingredient', (e) ->
     e.preventDefault();
     $($('#new-ingredient-field').html()).insertBefore($('#new-ingredient-field'));
   # Removes ingredient field
-  $('a[name="remove-ingredient"]').click (e) ->
+  $(document).on 'click', 'a[name="remove-ingredient"]', (e) ->
     e.preventDefault();
-    $(this).parent().parent().remove();
+    $(this).parent().parent().parent().parent().remove();
+    return false;
   # Adds a new step field
-  $('#add-step').click (e) ->
+  $(document).on 'click', '#add-step', (e) ->
     e.preventDefault();
     $($('#new-step-field').html()).insertBefore($('#new-step-field'));
   # Removes step field
-  $('a[name="remove-step"]').click (e) ->
+  $(document).on 'click', 'a[name="remove-step"]', (e) ->
     e.preventDefault();
-    $(this).parent().parent().remove();
+    $(this).parent().parent().parent().remove();
   # Adds a new tag field
-  $('#add-tag').click (e) ->
+  $(document).on 'click', '#add-tag', (e) ->
     e.preventDefault();
     $($('#new-tag-field').html()).insertBefore($('#new-tag-field'));
   # Removes tag field
-  $('a[name="remove-tag"]').click (e) ->
+  $(document).on 'click', 'a[name="remove-tag"]', (e) ->
     e.preventDefault();  
-    $(this).parent().parent().remove();
+    $(this).parent().parent().parent().remove();

@@ -1,8 +1,17 @@
-<div class="form-group">
+<div class="form-group row">
   <%= label_tag :ingredient, '', {:class => 'sr-only'} %>
-  <div class="input-group">
-    <div class="input-group-addon"><%= t(:ingredient) %></div>
-    <%= collection_select(:ingredients, '', Ingredient.all, :id, :name, {:prompt => 'Kies een ingredient', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control'}) %>
-    <a href="#" class="btn btn-danger input-group-addon" title="Verwijder ingredient" name="remove-ingredient">Verwijder</a>
+  <div class="col-sm-6 col-xs-12">
+    <div class="input-group">
+      <span class="input-group-btn" style="color: #fff">
+        <a href="#" class="btn btn-danger" title="Verwijder ingredient" name="remove-ingredient"><%= fa_icon('times') %></a>
+      </span>
+      <%= collection_select(:ingredients, '', Ingredient.all, :id, :name, {:prompt => 'Kies ingredient', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control'}) %>
+    </div>
+  </div>
+  <div class="col-sm-3 col-xs-4">
+    <%= number_field(:ingredient, :amount, {:class => 'form-control'}) %>
+  </div>
+  <div class="col-sm-3 col-xs-8">
+    <%= collection_select(:measurement_type, '', MeasurementType.all, :id, :name, {:prompt => 'Kies meeteenheid', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control'}) %>
   </div>
 </div>
