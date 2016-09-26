@@ -7,14 +7,16 @@
   height: auto;
 }
 
-.name-and-description .col-md-6:nth-child(2),
 .tags .col-xs-6:not(:nth-child(1)):not(:nth-child(2)) {
   margin-top: 15px;
 }
 
 @media (max-width: 544px) {
-  .ingredients input[name="ingredient[amount]"],
-  .ingredients select[name="measurement_type[]"] {
+  .name-and-description .col-md-6:nth-child(2) {
+    margin-top: 15px;
+  }
+  .ingredients input[name="ingredient_amounts[]"],
+  .ingredients select[name="measurement_types[]"] {
     margin-top: 15px;
   }
 }

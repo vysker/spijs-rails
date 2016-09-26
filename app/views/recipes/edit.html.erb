@@ -39,7 +39,7 @@
         <strong>Ingredienten</strong>
 
         <% @ingredients.each do |ingredient| %>
-          <%= render partial: 'ingredient', locals: {selection: ingredient.ingredient_id} %>
+          <%= render partial: 'ingredient', locals: {ingredient_id: ingredient.ingredient_id, amount: ingredient.amount, measurement_type_id: ingredient.measurement_type_id} %>
         <% end %>
 
         <div id="new-ingredient-field" hidden><%= render partial: 'ingredient' %></div>

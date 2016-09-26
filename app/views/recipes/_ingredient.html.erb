@@ -5,13 +5,13 @@
       <span class="input-group-btn" style="color: #fff">
         <a href="#" class="btn btn-danger" title="Verwijder ingredient" name="remove-ingredient"><%= fa_icon('times') %></a>
       </span>
-      <%= collection_select(:ingredients, '', Ingredient.all, :id, :name, {:prompt => 'Kies ingredient', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control'}) %>
+      <%= collection_select(:ingredients, '', Ingredient.all, :id, :name, {:prompt => 'Kies ingredient', :selected => (defined? ingredient_id) ? ingredient_id : nil}, {:class => 'form-control'}) %>
     </div>
   </div>
   <div class="col-sm-3 col-xs-4">
-    <%= number_field(:ingredient, :amount, {:class => 'form-control'}) %>
+    <%= number_field('ingredient_amounts', '', {:class => 'form-control', :value => (defined? amount) ? amount : nil}) %>
   </div>
   <div class="col-sm-3 col-xs-8">
-    <%= collection_select(:measurement_type, '', MeasurementType.all, :id, :name, {:prompt => 'Kies meeteenheid', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control'}) %>
+    <%= collection_select('measurement_types', '', MeasurementType.all, :id, :name, {:selected => (defined? measurement_type_id) ? measurement_type_id : nil}, {:class => 'form-control'}) %>
   </div>
 </div>

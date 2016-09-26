@@ -74,8 +74,19 @@ class RecipesController < ApplicationController
         @recipe.save!
 
         # Handle ingredients
-        new_ingredients = Array.wrap(params[:ingredients]).reject!(&:empty?)
+        new_ingredients = Array.wrap(params[:ingredients])
         unless new_ingredients.empty?
+          ingredient_amounts = Array.wrap(params[:ingredient_amounts])
+          measurement_types = Array.wrap(params[:measurement_types])
+
+          new_ingredients.each_with_index.map do |ing, index|
+            if ing == ''
+              ingredient_amounts.delete(index)
+              measurement_types.delete(index)
+            end
+          end
+          new_ingredients.reject!(&:empty?)
+
           old_ingredients = RecipeIngredient.where(recipe_id: @recipe.id).map(&:ingredient_id) # Get ingredient_ids only
 
           # Left join ingredients, i.e. get ingredients that are no longer in the recipe
@@ -89,7 +100,7 @@ class RecipesController < ApplicationController
           RecipeIngredient.where(recipe_id: @recipe.id, ingredient_id: obsolete_ingredients).destroy_all
 
           added_ingredients_insert = []
-          added_ingredients.each { |i| added_ingredients_insert.push({recipe_id: @recipe.id, ingredient_id: i}) }
+          added_ingredients.each_with_index { |ing, index| added_ingredients_insert.push({recipe_id: @recipe.id, ingredient_id: ing, amount: ingredient_amounts[index], measurement_type_id: measurement_types[index]}) }
           RecipeIngredient.create(added_ingredients_insert)
         end
 
