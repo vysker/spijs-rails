@@ -1,0 +1,19 @@
+<h1>Meeteenheden</h1>
+
+<a href="/measurement_types/new" class="btn btn-primary">Nieuwe meeteenheid toevoegen</a>
+
+<table class="table table-striped">
+  <tr>
+    <th>Naam</th>
+    <th>Acties</th>
+  </tr>
+  <% @measurement_types.sort{ |a, b| a['name'] <=> b['name'] }.each do |mt| %>
+    <tr>
+      <td><%= mt.name %></td>
+      <td>
+        <%= link_to('Wijzigen', edit_measurement_type_path(mt.id), {:class => 'btn btn-secondary'}) %>
+        <%= link_to('Verwijderen', measurement_type_path(mt.id), {:class => 'btn btn-danger', :method => :delete, :confirm => 'Weet je zeker dat je deze meeteenheid wilt verwijderen?'}) %>
+      </td>
+    </tr>
+  <% end %>
+</table>

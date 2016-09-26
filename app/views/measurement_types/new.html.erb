@@ -1,0 +1,12 @@
+<h1>Nieuwe meeteenheid</h1>
+
+<%= form_for @measurement_type, url: {action: 'create'} do |f| %>
+  <div class="form-group">
+    <%= f.label :name %><br />
+    <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
+  </div>
+
+  <div class="actions form-group">
+    <%= f.submit "Meeteenheid toevoegen", {:class => 'btn btn-primary form-control'} %>
+  </div>
+<% end %>

@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   resources :recipes
   resources :ingredients
   resources :tags
+  resources :measurement_types
   
   resources :households do
     member do

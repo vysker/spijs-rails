@@ -1,7 +1,5 @@
 class IngredientsController < ApplicationController
 
-  before_action :require_active_household
-
   def index
     @ingredients = Ingredient.all
     render template: 'ingredients/index'
