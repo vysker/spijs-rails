@@ -1,30 +1,82 @@
-<h1>Recepten</h1>
+<h1 class="col-md-12">Recept aanmaken</h1>
 
-<%= form_for @recipe, url: {action: 'create'} do |f| %>
-  <div class="form-group">
-    <%= f.label :name %><br />
-    <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
+<%= form_for @recipe, url: {action: 'create'}, html: {multipart: true} do |f| %>
+  <div class="col-sm-12 col-xl-4">
+    <div class="form-group row">
+      <%= render partial: 'result', locals: {image: @recipe.result_image} %>    
+    </div>
   </div>
 
-  <div class="form-group">
-    <%= f.label :description %><br />
-    <%= f.text_field :description, {:class => 'form-control'} %>
+  <div class="col-sm-12 col-xl-8 name-and-description">
+    <div class="form-group row">
+      <div class="col-md-6">
+        <%= f.label :name, {:class => 'sr-only'} %>
+        <div class="input-group">
+          <div class="input-group-addon"><%= t(:name) %></div>
+          <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <%= f.label :description, {:class => 'sr-only'} %>
+        <div class="input-group">
+          <div class="input-group-addon"><%= t(:description) %></div>
+          <%= f.text_field :description, {:class => 'form-control'} %>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :external_reference, {:class => 'sr-only'} %>
+        <div class="input-group">
+          <div class="input-group-addon"><%= t(:external_reference) %></div>
+          <%= f.text_field :external_reference, {:class => 'form-control'} %>
+        </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-lg-6 col-xs-12 ingredients">
+        <strong>Ingredienten</strong>
+
+        <div id="new-ingredient-field" hidden><%= render partial: 'ingredient' %></div>
+
+        <div class="form-group">
+          <a href="#" id="add-ingredient" class="btn btn-outline-success form-control">Voeg ingredient toe</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 col-xs-12">
+        <strong>Tags</strong>
+
+        <% unless household_tags.empty? %>
+          <div class="form-group row tags">
+            <div id="new-tag-field" hidden><%= render partial: 'tag' %></div>
+          </div>
+        <% else %>
+          <p>Om tags toe te voegen aan een recept, moet u eerst tags aanmaken.</p>
+        <% end %>
+
+        <div class="form-group">
+          <a href="#" id="add-tag" class="btn btn-outline-info form-control <%= (household_tags.empty?) ? 'disabled' : '' %>" <%= (household_tags.empty?) ? 'disabled' : '' %>>Voeg tag toe</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group row">
+      <div class="col-md-12">
+        <strong>Stappen</strong>
+
+        <div id="new-step-field" hidden><%= render partial: 'step' %></div>
+
+        <div class="form-group">
+          <a href="#" id="add-step" class="btn btn-outline-primary form-control">Voeg stap toe</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <%= f.submit "Recept aanmaken", class: 'btn btn-primary btn-lg btn-block' %>
+    </div>
   </div>
 
-  <div class="form-group">
-    <%= f.label :external_reference %><br />
-    <%= f.text_field :external_reference, {:class => 'form-control'} %>
-  </div>
-
-  <%= render partial: 'ingredient' %>
-
-  <div id="new-ingredient-field" hidden><%= render partial: 'ingredient' %></div>
-
-  <div class="form-group">
-    <a href="#" id="add-ingredient" class="btn btn-secondary form-control">Voeg ingredient toe</a>
-  </div>
-
-  <div class="actions form-group">
-    <%= f.submit "Recept aanmaken", class: 'btn btn-primary form-control' %>
-  </div>
 <% end %>

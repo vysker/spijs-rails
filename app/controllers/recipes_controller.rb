@@ -28,17 +28,33 @@ class RecipesController < ApplicationController
       @recipe = Recipe.new(recipe_params.merge(:household_id => current_user.active_household))
 
       if @recipe.save
-        ingredients = params[:ingredients]
-        if ingredients
-          ingredients.each do |ingredient|
-            RecipeIngredient.create(recipe_id: @recipe.id, ingredient_id: ingredient)
+        # Our uploader requires the recipe id, so we have to save it first
+        @recipe.result_image = params[:result_image] if params[:result_image].present?
+        @recipe.save!
+
+        ingredients = Array.wrap(params[:ingredients])
+        ingredient_amounts = Array.wrap(params[:ingredient_amounts])
+        measurement_types = Array.wrap(params[:measurement_types])
+
+        unless ingredients.empty?
+          ingredients.each_with_index do |ing, index|
+            unless ing == ''
+              RecipeIngredient.create(recipe_id: @recipe.id, ingredient_id: ing, amount: ingredient_amounts[index], measurement_type_id: measurement_types[index])
+            end
           end
         end
 
-        steps = params[:steps]
-        if steps
+        steps = Array.wrap(params[:steps]).reject!(&:empty?)
+        unless steps.empty?
           steps.each_with_index do |step, index|
             RecipeStep.create(recipe_id: @recipe.id, step: index + 1, text: step)
+          end
+        end
+
+        tags = Array.wrap(params[:tags]).reject!(&:empty?)
+        unless tags.empty?
+          tags.each do |tag|
+            RecipeTag.create(recipe_id: @recipe.id, tag_id: tag)
           end
         end
       else
@@ -53,7 +69,7 @@ class RecipesController < ApplicationController
 
   def edit
     unless in_household(params[:id])
-      flash[:error] = 'U maakt geen deel uit van dit huishouden.'      
+      flash[:error] = 'U maakt geen deel uit van dit huishouden.'
     end
 
     @recipe = Recipe.find(params[:id])
@@ -139,7 +155,7 @@ class RecipesController < ApplicationController
           RecipeTag.where(recipe_id: @recipe.id, tag_id: obsolete_tags).destroy_all
 
           added_tags_insert = []
-          added_tags.each { |i| added_tags_insert.push({recipe_id: @recipe.id, tag_id: i}) }
+          added_tags.each { |tag| added_tags_insert.push({recipe_id: @recipe.id, tag_id: tag}) }
           RecipeTag.create(added_tags_insert)
         end
       end
