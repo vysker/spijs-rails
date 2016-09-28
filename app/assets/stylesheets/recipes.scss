@@ -69,15 +69,32 @@ table.recipes td.actions .view {
       object-fit: cover;
     }
   }
+
+  .card-footer {
+    white-space: nowrap;
+    overflow-x: auto;
+  }
 }
 
 @media (max-width: 544px) {
-  table.recipes th.description,
-  table.recipes td.description {
-    display: none;
+  #recipe-index-card-view {
+    .card-image-link {
+      height: 120px;
+    }
+
+    .card-title {
+      height: 53px;
+      font-size: 1rem;
+      word-break: break-word;
+      overflow: hidden;
+    }
+
+    .card-subtitle {
+      display: none;
+    }
   }
 
-  .show_recipe {
+  .recipes.recipes-show {
     h1 {
       word-break: break-word;
     }

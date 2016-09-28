@@ -94,6 +94,7 @@
 
       <div class="form-group">
         <%= f.submit "Recept bijwerken", class: 'btn btn-primary btn-lg btn-block' %>
+        <%= link_to('Verwijderen', recipe_path(@recipe.id), {:class => 'btn btn-danger btn-lg btn-block', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{@recipe.name} wilt verwijderen?"}}) %>
       </div>
     </div>
   </div>

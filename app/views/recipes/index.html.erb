@@ -23,15 +23,14 @@
 <% unless @recipes.empty? %>
   <div id="recipe-index-card-view" class="row">
   <% @recipes.each do |r| %>
-    <div class="col-sm-4">
+    <div class="col-sm-4 col-xs-6">
       <div class="card">
         <%= link_to(image_tag(r.result_image.url(:thumb)), recipe_path(r.id), {:class => 'card-image-link'}) %>
         <div class="card-block">
           <h4 class="card-title"><%= r.name %></h4>
           <h6 class="card-subtitle text-muted text-justify"><%= r.description %></h6>
           <div class="actions">
-            <%= link_to(fa_icon('pencil'), edit_recipe_path(r.id), {:class => 'btn btn-success'}) %>
-            <%= link_to(fa_icon('times'), recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}}) %>
+            <%= link_to(fa_icon('pencil'), edit_recipe_path(r.id), {:class => 'btn btn-secondary btn-block'}) %>
           </div>
         </div>
         <div class="card-footer text-muted">
