@@ -15,6 +15,10 @@
 @import "font-awesome";
 @import "recipes";
 
-.container-fluid {
+.container {
   margin-top: 15px;
+}
+
+.hidden {
+  display: none;
 }

@@ -1,32 +1,80 @@
-<h1>Recepten</h1>
+<div class="clearfix">
+  <div class="pull-lg-left">
+    <h1>Recepten</h1>
+    <h6 class="text-muted"><%= @household.name %></h6>
+  </div>
 
-<a href="/recipes/new" class="btn btn-primary">Nieuw recept toevoegen</a>
+  <div class="pull-lg-right recipe-index-toolbar">
+    <div class="btn-toolbar" role="toolbar">
+      <div class="btn-group" role="group">
+        <a href="/recipes/new" class="btn btn-primary">Nieuw recept toevoegen</a>
+      </div>
+      <div class="btn-group" role="group">
+        <a href="#" id="recipe-index-activate-card-view" class="btn btn-primary" title="Switch to card view"><%= fa_icon('square-o') %></a>
+        <a href="#" id="recipe-index-activate-table-view" class="btn btn-secondary" title="Switch to table view"><%= fa_icon('bars') %></a>
+      </div>
+    </div>
+  </div>
+</div>
 
+<hr></hr>
+
+<!-- Card view -->
 <% unless @recipes.empty? %>
-<table class="table table-striped table-hover recipes">
-  <tr>
-    <th>Voorbeeld</th>
-    <th>Naam</th>
-    <th class="description">Omschrijving</th>
-    <th>Acties</th>
-  </tr>
+  <div id="recipe-index-card-view" class="row">
   <% @recipes.each do |r| %>
-    <tr>
-      <td class="result-image-cell">
-        <% if r.result_image %>
-          <%= image_tag r.result_image.url(:thumb), {:class => 'result-image'} %>
-        <% end %>
-      </td>
-      <td><%= r.name %></td>
-      <td class="description"><%= r.description %></td>
-      <td class="actions">
-        <%= link_to(fa_icon('pencil'), edit_recipe_path(r.id), {:class => 'btn btn-success'}) %>
-        <%= link_to(fa_icon('times'), recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}}) %>
-        <%= link_to(fa_icon('eye'), recipe_path(r.id), {:class => 'btn btn-info btn-block view'}) %>
-      </td>
-    </tr>
+    <div class="col-sm-4">
+      <div class="card">
+        <%= link_to(image_tag(r.result_image.url(:thumb)), recipe_path(r.id), {:class => 'card-image-link'}) %>
+        <div class="card-block">
+          <h4 class="card-title"><%= r.name %></h4>
+          <h6 class="card-subtitle text-muted text-justify"><%= r.description %></h6>
+          <div class="actions">
+            <%= link_to(fa_icon('pencil'), edit_recipe_path(r.id), {:class => 'btn btn-success'}) %>
+            <%= link_to(fa_icon('times'), recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}}) %>
+          </div>
+        </div>
+        <div class="card-footer text-muted">
+          <% unless r.recipe_tags.empty? %>
+            <% r.recipe_tags.each do |t| %>
+              <div class="tag tag-default"><%= t.tag.name %></div>
+            <% end %>
+          <% else %>
+            Geen tags
+          <% end %>
+        </div>
+      </div>
+    </div>
   <% end %>
-</table>
+  </div>
+<% else %>
+  <p>Er zijn nog geen recepten.</p>
+<% end %>
+
+<!-- Table view -->
+<% unless @recipes.empty? %>
+  <table id="recipe-index-table-view" class="table table-striped hidden recipes">
+    <tr>
+      <th>Voorbeeld</th>
+      <th>Naam</th>
+      <th>Acties</th>
+    </tr>
+    <% @recipes.each do |r| %>
+      <tr>
+        <td class="result-image-cell">
+          <% if r.result_image %>
+            <%= image_tag r.result_image.url(:thumb), {:class => 'result-image'} %>
+          <% end %>
+        </td>
+        <td><%= r.name %></td>
+        <td class="actions">
+          <%= link_to(fa_icon('pencil'), edit_recipe_path(r.id), {:class => 'btn btn-success'}) %>
+          <%= link_to(fa_icon('times'), recipe_path(r.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{r.name} wilt verwijderen?"}}) %>
+          <%= link_to(fa_icon('eye'), recipe_path(r.id), {:class => 'btn btn-info btn-block view'}) %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
 <% else %>
   <p>Er zijn nog geen recepten.</p>
 <% end %>

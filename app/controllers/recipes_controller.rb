@@ -3,7 +3,8 @@ class RecipesController < ApplicationController
   before_action :require_active_household
 
   def index
-    @recipes = Recipe.where(household_id: current_user.active_household)
+    @recipes = Recipe.includes(:recipe_tags).where(household_id: current_user.active_household)
+    @household = Household.find(current_user.active_household)
     render template: 'recipes/index'
   end
 
