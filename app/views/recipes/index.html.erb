@@ -19,6 +19,10 @@
 
 <hr></hr>
 
+<% if @recipes.empty? %>
+  <p>Er zijn nog geen recepten.</p>
+<% end %>
+
 <!-- Card view -->
 <% unless @recipes.empty? %>
   <div id="recipe-index-card-view" class="row">
@@ -46,8 +50,6 @@
     </div>
   <% end %>
   </div>
-<% else %>
-  <p>Er zijn nog geen recepten.</p>
 <% end %>
 
 <!-- Table view -->
@@ -74,6 +76,4 @@
       </tr>
     <% end %>
   </table>
-<% else %>
-  <p>Er zijn nog geen recepten.</p>
 <% end %>

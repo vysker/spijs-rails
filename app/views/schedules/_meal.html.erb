@@ -1,0 +1,33 @@
+<div class="card" data-meal-index="<%= (defined? meal_index) ? meal_index : -1 %>">
+
+  <div class="card-header">
+
+    <div class="input-group name">
+      <div class="input-group-addon">Naam</div>
+      <input type="text" name="meals[][name]" placeholder="<%= (defined? meal_name) ? meal_name : 'Snack' %>" value="<%= (defined? meal_name) ? meal_name : 'Snack' %>" data-meal-index="<%= (defined? meal_index) ? meal_index : -1 %>" class="form-control">
+      <span class="input-group-btn">
+        <a href="#" class="btn btn-danger" title="Verwijder maaltijd" name="remove-meal"><%= fa_icon('times') %></a>
+      </span>
+    </div>
+
+  </div>
+
+  <div class="card-block">
+
+    <strong>Tags</strong>
+    <p class="text-muted">De maaltijd moet één of meer van deze tags bevatten.</p>
+
+    <div class="form-group row tags">
+      <%= render partial: 'tag', locals: {meal_index: (defined? meal_index) ? meal_index : -1} %>
+      <div name="new-tag-field" hidden><%= render partial: 'tag', locals: {meal_index: (defined? meal_index) ? meal_index : -1} %></div>
+    </div>
+
+    <a href="#" name="add-tag" class="btn btn-outline-info form-control <%= (household_tags.empty?) ? 'disabled' : '' %>" <%= (household_tags.empty?) ? 'disabled' : '' %>>Voeg tag toe</a>
+
+  </div>
+
+  <input type="hidden" name="meals[][index]" value="<%= (defined? meal_index) ? meal_index : -1 %>" data-meal-index="<%= (defined? meal_index) ? meal_index : -1 %>" class="form-control">
+
+</div>
+
+<a href="#" class="btn btn-success btn-block" title="Voeg maaltijd toe" name="add-meal">Voeg maaltijd toe</a>

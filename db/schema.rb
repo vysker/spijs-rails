@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20160924220813) do
+ActiveRecord::Schema.define(version: 20161001114948) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -61,14 +61,12 @@ ActiveRecord::Schema.define(version: 20160924220813) do
 
   create_table "ingredients", force: :cascade do |t|
     t.string   "name"
-    t.datetime "created_at",          null: false
-    t.datetime "updated_at",          null: false
+    t.datetime "created_at",   null: false
+    t.datetime "updated_at",   null: false
     t.integer  "household_id"
-    t.integer  "measurement_type_id"
   end
 
   add_index "ingredients", ["household_id"], name: "index_ingredients_on_household_id", using: :btree
-  add_index "ingredients", ["measurement_type_id"], name: "index_ingredients_on_measurement_type_id", using: :btree
 
   create_table "measurement_types", force: :cascade do |t|
     t.string   "name"
@@ -123,6 +121,40 @@ ActiveRecord::Schema.define(version: 20160924220813) do
 
   add_index "recipes", ["household_id"], name: "index_recipes_on_household_id", using: :btree
 
+  create_table "schedule_meal_tags", force: :cascade do |t|
+    t.datetime "created_at",  null: false
+    t.datetime "updated_at",  null: false
+    t.integer  "schedule_id"
+    t.integer  "tag_id"
+  end
+
+  add_index "schedule_meal_tags", ["schedule_id"], name: "index_schedule_meal_tags_on_schedule_id", using: :btree
+  add_index "schedule_meal_tags", ["tag_id"], name: "index_schedule_meal_tags_on_tag_id", using: :btree
+
+  create_table "schedule_meals", force: :cascade do |t|
+    t.string   "name"
+    t.integer  "day"
+    t.integer  "meal"
+    t.datetime "created_at",  null: false
+    t.datetime "updated_at",  null: false
+    t.integer  "schedule_id"
+    t.integer  "recipe_id"
+  end
+
+  add_index "schedule_meals", ["recipe_id"], name: "index_schedule_meals_on_recipe_id", using: :btree
+  add_index "schedule_meals", ["schedule_id"], name: "index_schedule_meals_on_schedule_id", using: :btree
+
+  create_table "schedules", force: :cascade do |t|
+    t.string   "name"
+    t.date     "from"
+    t.date     "till"
+    t.datetime "created_at",   null: false
+    t.datetime "updated_at",   null: false
+    t.integer  "household_id"
+  end
+
+  add_index "schedules", ["household_id"], name: "index_schedules_on_household_id", using: :btree
+
   create_table "tags", force: :cascade do |t|
     t.string   "name"
     t.datetime "created_at",   null: false
@@ -163,7 +195,6 @@ ActiveRecord::Schema.define(version: 20160924220813) do
   add_foreign_key "ingredient_proportions", "ingredients", on_update: :cascade, on_delete: :cascade
   add_foreign_key "ingredient_proportions", "measurement_types", on_update: :cascade, on_delete: :cascade
   add_foreign_key "ingredients", "households", on_update: :cascade, on_delete: :nullify
-  add_foreign_key "ingredients", "measurement_types", on_update: :cascade, on_delete: :nullify
   add_foreign_key "recipe_ingredients", "ingredients", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipe_ingredients", "measurement_types", on_update: :nullify, on_delete: :nullify
   add_foreign_key "recipe_ingredients", "recipes", on_update: :cascade, on_delete: :cascade
@@ -171,6 +202,11 @@ ActiveRecord::Schema.define(version: 20160924220813) do
   add_foreign_key "recipe_tags", "recipes", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipe_tags", "tags", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipes", "households", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "schedule_meal_tags", "schedules", on_update: :cascade, on_delete: :nullify
+  add_foreign_key "schedule_meal_tags", "tags", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "schedule_meals", "recipes", on_update: :cascade, on_delete: :nullify
+  add_foreign_key "schedule_meals", "schedules", on_update: :cascade, on_delete: :nullify
+  add_foreign_key "schedules", "households", on_update: :cascade, on_delete: :nullify
   add_foreign_key "tags", "households", on_update: :cascade, on_delete: :cascade
   add_foreign_key "users", "households", column: "active_household", on_update: :cascade, on_delete: :nullify
 end

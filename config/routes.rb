@@ -6,6 +6,14 @@ Rails.application.routes.draw do
   resources :ingredients
   resources :tags
   resources :measurement_types
+
+  post 'schedules/preview', controller: 'schedules#preview'
+
+  resources :schedules do
+    member do
+      # post 'preview'
+    end
+  end
   
   resources :households do
     member do

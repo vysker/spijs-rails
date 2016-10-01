@@ -28,4 +28,8 @@ module ApplicationHelper
     Tag.where(household_id: current_user.active_household)
   end
 
+  def default_recipe_image_url
+    return '/images/recipe_placeholder_w_600.png'
+  end
+
 end

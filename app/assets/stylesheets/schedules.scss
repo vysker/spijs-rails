@@ -1,0 +1,40 @@
+// Place all the styles related to the schedules controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+.schedules.schedules-new {
+  .card,
+  a[name="add-meal"] {
+    margin-bottom: 30px;
+  }
+}
+
+.schedules.schedules-preview {
+  .meal {
+    .meal-info {
+      .recipe-image {
+        width: 100px;
+        height: 40px;
+        overflow: hidden;
+
+        img {
+          width: inherit;
+          height: inherit;
+          object-fit: cover;
+        }
+      }
+
+      .recipe-name {
+        margin-left: 15px;
+      }
+    }
+
+    .meal-settings {
+      display: none;
+    }
+  }
+
+  li.add-meal-item {
+    display: none;
+  }
+}

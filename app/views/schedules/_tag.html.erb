@@ -1,0 +1,9 @@
+<div class="form-group col-xs-6" data-meal-index="<%= (defined? meal_index) ? meal_index : -1 %>">
+  <%= label_tag :tag, '', {:class => 'sr-only'} %>
+  <div class="input-group">
+    <span class="input-group-btn">
+      <a href="#" class="btn btn-danger btn-sm" title="Verwijder tag" name="remove-tag"><%= fa_icon('times') %></a>
+    </span>
+    <%= collection_select('meals[][tags]', '', household_tags, :id, :name, {:prompt => 'Kies tag', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control form-control-sm', 'data-meal-index' => (defined? meal_index) ? meal_index : -1}) %>
+  </div>
+</div>

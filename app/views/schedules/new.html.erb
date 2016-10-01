@@ -1,0 +1,70 @@
+<h1>Planning maken</h1>
+<hr></hr>
+
+<%= form_for @schedule, url: 'preview', method: 'post' do |f| %>
+  <div class="row">
+    <div class="col-sm-6">
+
+      <div class="form-group">
+        <h4>Planning gegevens</h4>
+        <p>Deze kunnen zodadelijk per dag worden aangepast.</p>
+
+        <%= f.label :name, {:class => 'sr-only'} %>
+        <div class="input-group">
+          <div class="input-group-addon"><%= t(:name) %></div>
+          <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group col-md-6">
+          <%= f.label :from, {:class => 'sr-only'} %>
+          <div class="input-group">
+            <div class="input-group-addon"><%= t(:from) %></div>
+            <%= f.date_field :from, {:class => 'form-control'} %>
+          </div>
+        </div>
+
+        <div class="form-group col-md-6">
+          <%= f.label :till, {:class => 'sr-only'} %>
+          <div class="input-group">
+            <div class="input-group-addon"><%= t(:till) %></div>
+            <%= f.date_field :till, {:class => 'form-control'} %>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <hr></hr>
+        </div>
+
+        <div class="col-md-12">
+          <p class="text-muted">Or load a template</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+      <h4>Dagelijkse maaltijden</h4>
+      <p>Deze kunnen zodadelijk per dag worden aangepast.</p>
+
+      <a href="#" class="btn btn-success btn-block" title="Voeg maaltijd toe" name="add-meal">Voeg maaltijd toe</a>
+
+      <%= render partial: 'meal', locals: {meal_name: 'Ontbijt', meal_index: 0} %>
+      <%= render partial: 'meal', locals: {meal_name: 'Lunch', meal_index: 1} %>
+      <%= render partial: 'meal', locals: {meal_name: 'Diner', meal_index: 2} %>
+
+      <div id="new-meal-field" hidden><%= render partial: 'meal' %></div>
+
+      <div class="form-group">
+        <%= f.submit "Bekijk planning voorbeeld", class: 'btn btn-primary btn-lg btn-block' %>
+      </div>
+
+    </div>
+
+  </div>
+
+<% end %>

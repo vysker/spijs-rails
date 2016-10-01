@@ -12,6 +12,17 @@ user.save(:validate => false)
 hh = Household.create({name: 'Janssens', owner: user.id})
 HouseholdUser.create({household_id: hh.id, user_id: user.id})
 
-mt = MeasurementType.create({name: 'Stuks', short_name: 'st'})
+measurement_types = []
+measurement_types.push(MeasurementType.create({name: 'Stuks', short_name: 'st'}))
+measurement_types.push(MeasurementType.create({name: 'Gram', short_name: 'gr'}))
+measurement_types.push(MeasurementType.create({name: 'Kilo', short_name: 'kg'}))
+measurement_types.push(MeasurementType.create({name: 'Theelepel', short_name: 'tl'}))
+measurement_types.push(MeasurementType.create({name: 'Eetlepel', short_name: 'el'}))
+
 ingredient_names = ['Ui', 'Knoflook', 'Rundergehakt', 'Tomaat', 'Spaghetti']
-5.times { |i| Ingredient.create({name: ingredient_names[i], household_id: hh.id, measurement_type_id: mt.id}) }
+5.times { |i| Ingredient.create({name: ingredient_names[i], household_id: hh.id}) }
+
+tags = []
+tags.push(Tag.create(name: 'Ontbijt', household_id: hh.id))
+tags.push(Tag.create(name: 'Lunch', household_id: hh.id))
+tags.push(Tag.create(name: 'Diner', household_id: hh.id))

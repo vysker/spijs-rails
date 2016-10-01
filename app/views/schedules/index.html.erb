@@ -1,0 +1,27 @@
+<h1>Planningen</h1>
+
+<a href="/schedules/new" class="btn btn-primary">Nieuwe planning toevoegen</a>
+
+<% unless @schedules.empty? %>
+  <table class="table table-striped">
+    <tr>
+      <th>Naam</th>
+      <th>Van</th>
+      <th>Tot</th>
+      <th>Acties</th>
+    </tr>
+    <% @schedules.sort_by(&:from).each do |s| %>
+      <tr>
+        <td><%= s.name %></td>
+        <td><%= s.from %></td>
+        <td><%= s.till %></td>
+        <td>
+          <%= link_to('Wijzigen', edit_schedule_path(s.id), {:class => 'btn btn-info', :method => 'get'}) %>
+          <%= link_to('Verwijderen', schedule_path(s.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{s.name} wilt verwijderen?"}}) %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+<% else %>
+  <p>Er zijn nog geen planningen.</p>
+<% end %>

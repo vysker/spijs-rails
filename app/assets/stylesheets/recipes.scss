@@ -37,18 +37,11 @@ table.recipes td.actions .view {
   height: auto;
 }
 
-.recipes.recipes-edit,
-.recipes.recipes-new {
-  .tags .col-xs-6:not(:nth-child(1)):not(:nth-child(2)) {
-    margin-top: 15px;
-  }
-}
-
 .recipe-index-toolbar {
   margin-top: 15px;
 }
 
-.card {
+.recipes.recipes-index .card {
   margin-bottom: 30px;
 
   .card-subtitle {

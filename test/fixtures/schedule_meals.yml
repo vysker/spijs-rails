@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  day: 1
+  meal: 1
+  name: MyString
+
+two:
+  day: 1
+  meal: 1
+  name: MyString

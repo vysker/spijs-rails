@@ -1,0 +1,75 @@
+<h1>Planning voorbeeld</h1>
+<hr></hr>
+
+<%= form_for @schedule, url: {action: 'create'} do |f| %>
+  <div class="form-group">
+    <h4>Planning gegevens</h4>
+
+    <%= f.label :name, {:class => 'sr-only'} %>
+    <div class="input-group">
+      <div class="input-group-addon"><%= t(:name) %></div>
+      <%= f.text_field :name, {:autofocus => true, :class => 'form-control'} %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="form-group col-md-6">
+      <%= f.label :from, {:class => 'sr-only'} %>
+      <div class="input-group">
+        <div class="input-group-addon"><%= t(:from) %></div>
+        <%= f.date_field :from, {:class => 'form-control'} %>
+      </div>
+    </div>
+
+    <div class="form-group col-md-6">
+      <%= f.label :till, {:class => 'sr-only'} %>
+      <div class="input-group">
+        <div class="input-group-addon"><%= t(:till) %></div>
+        <%= f.date_field :till, {:class => 'form-control'} %>
+      </div>
+    </div>
+  </div>
+  
+  <hr></hr>
+  
+  <div class="clearfix">
+    <div class="pull-lg-left">
+      <h4>Planning</h4>
+      <p>Als een gerecht je niet bevalt, vervang hem dan met eentje die beter in de smaak valt.</p>
+    </div>
+
+    <div class="pull-lg-right">
+      <div class="btn-group" role="group">
+        <a href="#" id="schedule-preview-activate-overview" class="btn btn-primary" title="Switch to overview"><%= fa_icon('bars') %></a>
+        <a href="#" id="schedule-preview-activate-edit-view" class="btn btn-secondary" title="Switch to edit view"><%= fa_icon('square-o') %></a>
+      </div>
+    </div>
+  </div>
+
+  <% @days.each_with_index do |day, day_index| %>
+    <div class="card">
+      <div class="card-header">
+        Dag <%= day_index + 1 %>
+      </div>
+      <div class="card-block">
+        <ul class="list-group list-group-flush">
+        <% day.each_with_index do |recipe, meal_index| %>
+          <li class="list-group-item">
+            <% locals = {meal_name: @meals[meal_index]['name'], day_index: day_index, meal_index: meal_index, tags: @meals[meal_index]['tags']} %>
+            <% locals[:recipe] = recipe unless recipe.blank? %>
+            <%= render partial: 'preview_meal', locals: locals %>
+          </li>
+          <li class="list-group-item add-meal-item">
+            <a href="#" class="btn btn-success btn-block" title="Voeg maaltijd toe" name="add-meal">Voeg maaltijd toe</a>
+          </li>
+        <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.submit "Bevestig planning", class: 'btn btn-primary btn-lg btn-block' %>
+  </div>
+
+<% end %>
