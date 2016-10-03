@@ -4,7 +4,7 @@ class CreateRecipes < ActiveRecord::Migration
       t.string :name
       t.text :description
       t.string :result_image
-      t.string :external_reference
+      t.string :additional_info
 
       t.timestamps null: false
     end

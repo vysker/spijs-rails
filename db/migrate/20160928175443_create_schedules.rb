@@ -9,6 +9,6 @@ class CreateSchedules < ActiveRecord::Migration
     end
 
     add_reference :schedules, :household, index: true
-    add_foreign_key :schedules, :households, on_update: :cascade, on_delete: :nullify
+    add_foreign_key :schedules, :households, on_update: :cascade, on_delete: :cascade
   end
 end

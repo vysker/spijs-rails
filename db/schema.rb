@@ -113,9 +113,9 @@ ActiveRecord::Schema.define(version: 20161001114948) do
     t.string   "name"
     t.text     "description"
     t.string   "result_image"
-    t.string   "external_reference"
-    t.datetime "created_at",         null: false
-    t.datetime "updated_at",         null: false
+    t.string   "additional_info"
+    t.datetime "created_at",      null: false
+    t.datetime "updated_at",      null: false
     t.integer  "household_id"
   end
 
@@ -145,7 +145,7 @@ ActiveRecord::Schema.define(version: 20161001114948) do
   add_index "schedule_meals", ["schedule_id"], name: "index_schedule_meals_on_schedule_id", using: :btree
 
   create_table "schedules", force: :cascade do |t|
-    t.string   "name"
+    t.string   "name",         null: false
     t.date     "from"
     t.date     "till"
     t.datetime "created_at",   null: false
@@ -202,11 +202,11 @@ ActiveRecord::Schema.define(version: 20161001114948) do
   add_foreign_key "recipe_tags", "recipes", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipe_tags", "tags", on_update: :cascade, on_delete: :cascade
   add_foreign_key "recipes", "households", on_update: :cascade, on_delete: :cascade
-  add_foreign_key "schedule_meal_tags", "schedules", on_update: :cascade, on_delete: :nullify
+  add_foreign_key "schedule_meal_tags", "schedules", on_update: :cascade, on_delete: :cascade
   add_foreign_key "schedule_meal_tags", "tags", on_update: :cascade, on_delete: :cascade
-  add_foreign_key "schedule_meals", "recipes", on_update: :cascade, on_delete: :nullify
-  add_foreign_key "schedule_meals", "schedules", on_update: :cascade, on_delete: :nullify
-  add_foreign_key "schedules", "households", on_update: :cascade, on_delete: :nullify
+  add_foreign_key "schedule_meals", "recipes", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "schedule_meals", "schedules", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "schedules", "households", on_update: :cascade, on_delete: :cascade
   add_foreign_key "tags", "households", on_update: :cascade, on_delete: :cascade
   add_foreign_key "users", "households", column: "active_household", on_update: :cascade, on_delete: :nullify
 end

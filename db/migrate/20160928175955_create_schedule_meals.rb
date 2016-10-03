@@ -9,9 +9,9 @@ class CreateScheduleMeals < ActiveRecord::Migration
     end
 
     add_reference :schedule_meals, :schedule, index: true
-    add_foreign_key :schedule_meals, :schedules, on_update: :cascade, on_delete: :nullify
+    add_foreign_key :schedule_meals, :schedules, on_update: :cascade, on_delete: :cascade
 
     add_reference :schedule_meals, :recipe, index: true
-    add_foreign_key :schedule_meals, :recipes, on_update: :cascade, on_delete: :nullify
+    add_foreign_key :schedule_meals, :recipes, on_update: :cascade, on_delete: :cascade
   end
 end

@@ -29,8 +29,35 @@ $(document).ready ->
 
   $(document).on 'nestedfield:added', (e, field, type) ->
     #
-    
+
   $(document).on 'click vclick', 'a[name="change-meal-settings"]', (e) ->
     e.preventDefault()
     $(this).parent().parent().next().toggle()    
+    return false
+
+  $(document).on 'click vclick', 'a[name="add-meal-to-day"]', (e) ->
+    e.preventDefault()
+    $li = $(this).parent()
+    $($('#add-meal-button').html()).insertAfter($li)
+    $($('#new-meal-field').html()).insertAfter($li)
+    return false
+
+  $(document).on 'click vclick', '#schedule-preview-activate-edit-view', (e) ->
+    e.preventDefault()
+    $(this).removeClass('btn-secondary btn-primary').addClass('btn-primary')
+    $('#schedule-preview-activate-overview').removeClass('btn-primary btn-secondary').addClass('btn-secondary')
+
+    $('.preview-edit-mode').each (i, element) ->
+      $(element).css('display': 'block')
+
+    return false
+
+  $(document).on 'click vclick', '#schedule-preview-activate-overview', (e) ->
+    e.preventDefault()
+    $(this).removeClass('btn-secondary btn-primary').addClass('btn-primary')
+    $('#schedule-preview-activate-edit-view').removeClass('btn-primary btn-secondary').addClass('btn-secondary')
+
+    $('.preview-edit-mode').each (i, element) ->
+      $(element).hide()
+
     return false

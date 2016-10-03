@@ -181,7 +181,7 @@ class RecipesController < ApplicationController
   private
 
     def recipe_params
-      params.require(:recipe).permit(:name, :description, :external_reference)
+      params.require(:recipe).permit(:name, :description, :additional_info)
     end
 
 end

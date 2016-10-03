@@ -16,8 +16,9 @@
         <td><%= s.from %></td>
         <td><%= s.till %></td>
         <td>
-          <%= link_to('Wijzigen', edit_schedule_path(s.id), {:class => 'btn btn-info', :method => 'get'}) %>
-          <%= link_to('Verwijderen', schedule_path(s.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{s.name} wilt verwijderen?"}}) %>
+          <%= link_to(fa_icon('eye'), schedule_path(s.id), {:class => 'btn btn-info', :method => 'get'}) %>
+          <%= link_to(fa_icon('pencil'), edit_schedule_path(s.id), {:class => 'btn btn-warning', :method => 'get'}) %>
+          <%= link_to(fa_icon('times'), schedule_path(s.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat u #{s.name} wilt verwijderen?"}}) %>
         </td>
       </tr>
     <% end %>

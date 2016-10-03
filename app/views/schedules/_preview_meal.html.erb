@@ -1,11 +1,22 @@
-<div class="meal" data-day-index="<%= (defined? day_index) ? day_index : -1 %>" data-meal-index="<%= (defined? meal_index) ? meal_index : -1 %>">
+<% day_index = defined?(day) ? day : '-1' %>
+<% meal_name = 'Snack' %>
+<% meal_index = '-1' %>
+<% meal_tags = [] %>
+<% if defined?(meal) %>
+  <% meal_name = meal[:name] if meal.key?(:name) %>
+  <% meal_index = meal[:index] if meal.key?(:index) %>
+  <% meal_tags = meal[:tags] if meal.key?(:tags) %>
+<% end %>
+
+<div class="meal" data-day-index="<%= day_index %>">
+
   <div class="meal-info">
     <% if defined?(recipe) %>
       <span class="recipe-image"><%= image_tag(recipe.result_image.url(:thumb)) %></span>
       <span class="recipe-name"><%= recipe.name %></span>
     <% else %>
       <span class="recipe-image"><%= image_tag(default_recipe_image_url) %></span>      
-      <span class="recipe-name">Geen maaltijd gevonden</span>
+      <span class="recipe-name font-italic text-warning">Geen maaltijd gevonden</span>
     <% end %>
 
     <div class="btn-group pull-right meal-controls" role="group">
@@ -16,13 +27,14 @@
   </div>
 
   <div class="meal-settings">
-
     <hr></hr>
+
+    <input type="hidden" name="days[<%= day_index %>][<%= meal_index %>][recipe_id]" value="<%= defined?(recipe) ? recipe.id : '' %>">
 
     <div class="form-group">
       <div class="input-group name">
         <div class="input-group-addon">Maaltijd naam</div>
-        <input type="text" name="days[][meals]" placeholder="<%= (defined? meal_name) ? meal_name : 'Snack' %>" value="<%= (defined? meal_name) ? meal_name : 'Snack' %>" data-meal-index="<%= (defined? meal_index) ? meal_index : -1 %>" class="form-control">
+        <input type="text" name="days[<%= day_index %>][<%= meal_index %>][name]" placeholder="<%= meal_name %>" value="<%= meal_name %>" class="form-control">
       </div>
     </div>
 
@@ -30,19 +42,14 @@
     <p class="text-muted">De maaltijd moet één of meer van deze tags bevatten.</p>
 
     <div class="form-group row tags">
-      <% if defined? tags %>
-        <% tags.each do |tag| %>
-          <%= render partial: 'tag', locals: {meal_index: (defined? meal_index) ? meal_index : -1, selection: tag} %>
-        <% end %>
+      <% meal_tags.each do |tag| %>
+        <%= render partial: 'preview_tag', locals: {selection: tag, day: day_index, meal: meal_index} %>
       <% end %>
 
-      <div name="new-tag-field" hidden><%= render partial: 'tag', locals: {meal_index: (defined? meal_index) ? meal_index : -1} %></div>
+      <div name="new-tag-field" hidden><%= render partial: 'preview_tag', locals: {day: day_index, meal: meal_index} %></div>
     </div>
 
     <a href="#" name="add-tag" class="btn btn-outline-info form-control <%= (household_tags.empty?) ? 'disabled' : '' %>" <%= (household_tags.empty?) ? 'disabled' : '' %>>Voeg tag toe</a>
-
-    <input type="hidden" name="days[][index]" value="<%= (defined? meal_index) ? meal_index : -1 %>" data-meal-index="<%= (defined? meal_index) ? meal_index : -1 %>" class="form-control">
-
   </div>
 
 </div>

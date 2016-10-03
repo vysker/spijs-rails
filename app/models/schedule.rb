@@ -1,4 +1,6 @@
 class Schedule < ActiveRecord::Base
+  has_many :schedule_meals
+
   before_create :set_default_from_value, :set_default_till_value
 
   def set_default_from_value

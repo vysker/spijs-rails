@@ -41,7 +41,7 @@
     <div class="pull-lg-right">
       <div class="btn-group" role="group">
         <a href="#" id="schedule-preview-activate-overview" class="btn btn-primary" title="Switch to overview"><%= fa_icon('bars') %></a>
-        <a href="#" id="schedule-preview-activate-edit-view" class="btn btn-secondary" title="Switch to edit view"><%= fa_icon('square-o') %></a>
+        <a href="#" id="schedule-preview-activate-edit-view" class="btn btn-secondary" title="Switch to edit view"><%= fa_icon('pencil-square-o') %></a>
       </div>
     </div>
   </div>
@@ -53,20 +53,29 @@
       </div>
       <div class="card-block">
         <ul class="list-group list-group-flush">
-        <% day.each_with_index do |recipe, meal_index| %>
-          <li class="list-group-item">
-            <% locals = {meal_name: @meals[meal_index]['name'], day_index: day_index, meal_index: meal_index, tags: @meals[meal_index]['tags']} %>
-            <% locals[:recipe] = recipe unless recipe.blank? %>
-            <%= render partial: 'preview_meal', locals: locals %>
+          <li class="list-group-item preview-edit-mode add-meal-item">
+            <%= render partial: 'preview_add_meal' %>
           </li>
-          <li class="list-group-item add-meal-item">
-            <a href="#" class="btn btn-success btn-block" title="Voeg maaltijd toe" name="add-meal">Voeg maaltijd toe</a>
-          </li>
-        <% end %>
+
+          <% day.each_with_index do |recipe, meal_index| %>
+            <li class="list-group-item">
+              <% locals = {day: day_index, meal: {index: meal_index, name: @meals[meal_index][:name], tags: @meals[meal_index][:tags]}} %>
+              <% locals[:recipe] = recipe unless recipe.blank? %>
+              <%= render partial: 'preview_meal', locals: locals %>
+            </li>
+            
+            <li class="list-group-item preview-edit-mode add-meal-item">
+              <%= render partial: 'preview_add_meal' %>
+            </li>
+          <% end %>
+
         </ul>
       </div>
     </div>
   <% end %>
+
+  <div id="new-meal-field" hidden><li class="list-group-item"><%= render partial: 'preview_meal' %></li></div>
+  <div id="add-meal-button" hidden><li class="list-group-item preview-edit-mode add-meal-item"><%= render partial: 'preview_add_meal' %></li></div>
 
   <div class="form-group">
     <%= f.submit "Bevestig planning", class: 'btn btn-primary btn-lg btn-block' %>
