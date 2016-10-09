@@ -85,6 +85,36 @@ $(document).ready ->
       $(element).hide()
 
     return false
+    
+  $(document).on 'click vclick', 'a[name="replace-meal"]', (e) ->
+    e.preventDefault()
+
+    tagSelects = $(this).parent().parent().next().find('select')
+    tags = []
+    tagSelects.each (i, element) ->
+      tags.push($(element).val())
+
+    if tags.length > 0
+      $recipeIdField = $(this).parent().parent().next().find('input[type="hidden"]')
+      $recipeImage = $(this).parent().parent().find('.recipe-image')
+      $recipeName = $(this).parent().parent().find('.recipe-name')
+
+      $.ajax({
+        type: 'POST'
+        url: apiBaseUrl + '/recipes/from_tags'
+        data: {tags: tags}
+        dataType: 'json'
+        success: (result) ->
+          if result.recipe != null
+            $recipeIdField.val(result.recipe.id)
+
+            $($recipeImage.children()[0]).attr('src', result.recipe.result_image.url.thumb)
+
+            $recipeName.html(result.recipe.name)
+            $recipeName.removeClass('font-italic text-warning')
+      })
+
+    return false
 
   $(document).on 'nestedfield:added', (e, type, field, parent) ->
     if type == 'meal'

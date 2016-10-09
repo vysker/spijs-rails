@@ -58,4 +58,21 @@ class ApplicationController < ActionController::Base
       end
     end
 
+    def recipe_from_tags tags
+      return matching_recipes(tags).sample
+    end
+
+    def matching_recipes tags
+      @recipes = Recipe.where(household_id: current_user.active_household)
+          
+      matches = @recipes.select do |r|
+        recipe_tags_ids = r.tags.map(&:id)
+        tags.any? do |t|
+          recipe_tags_ids.include?(t)
+        end
+      end
+
+      return matches
+    end
+
 end

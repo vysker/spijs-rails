@@ -27,3 +27,5 @@ String.prototype.nthIndexOf = function(pattern, n) {
 
     return i;
 }
+
+var apiBaseUrl = 'http://localhost:8080';

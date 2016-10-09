@@ -178,6 +178,12 @@ class RecipesController < ApplicationController
     redirect_to '/recipes'
   end
 
+  def from_tags
+    tags = params[:tags].reject(&:empty?)
+    tags.map!(&:to_i)
+    render json: {recipe: recipe_from_tags(tags)}, :include => [:result_image]
+  end
+
   private
 
     def recipe_params

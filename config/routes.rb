@@ -2,12 +2,17 @@ Rails.application.routes.draw do
   devise_for :users
   root to: 'home#index'
 
-  resources :recipes
   resources :ingredients
   resources :tags
   resources :measurement_types
 
   post 'schedules/preview', controller: 'schedules#preview'
+
+  resources :recipes do
+    collection do
+      post :from_tags
+    end
+  end
 
   resources :schedules do
     member do

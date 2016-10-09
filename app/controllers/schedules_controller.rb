@@ -35,7 +35,6 @@ class SchedulesController < ApplicationController
 
   def preview
     @schedule = Schedule.new(schedule_params)
-    @recipes = Recipe.where(household_id: current_user.active_household)
 
     @meals = params[:meals]
     @days = []
@@ -48,15 +47,8 @@ class SchedulesController < ApplicationController
 
         @meals.each do |m|
           tags = m['tags'].map{ |t| t.to_i }
-          
-          recipes = @recipes.select do |r|
-            recipe_tags_ids = r.tags.map(&:id)
-            tags.any? do |t|
-              recipe_tags_ids.include?(t)
-            end
-          end
 
-          chosen_recipe = recipes.first
+          chosen_recipe = recipe_from_tags(tags)
           matching_recipes.push(chosen_recipe)
         end
 
@@ -75,7 +67,7 @@ class SchedulesController < ApplicationController
 
       if @schedule.save
         schedule_meal_inserts = []
-        # NOTE: days.values is used here because of the specific html form structure. When creating an API version of this action, do not use .values
+        # NOTE: days.values is used here because of the specific html form structure. When creating an API version of this action, do not use .values. Or maybe do? At least consider it.
         days.values.each_with_index do |day, day_index|
           # NOTE: see note above.
           day.values.reject{ |meal| meal['recipe_id'].blank? }.each_with_index do |meal, meal_index|

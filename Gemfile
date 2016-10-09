@@ -32,6 +32,8 @@ gem 'font-awesome-rails'
 gem 'carrierwave'
 # Process uploaded images with MiniMagick
 gem 'mini_magick'
+# Handle Cross Origin Resource Sharing (CORS) with ease
+gem 'rack-cors'
 
 # Tether for Bootstrap tooltip and popover positioning
 source 'https://rails-assets.org' do
