@@ -43,8 +43,9 @@ $(document).ready ->
     $li = $(this).parent()
     $($('#add-meal-button').html()).insertAfter($li)
     $field = $($('#new-meal-field').html()).insertAfter($li)
+    $parent = $field.parent()
 
-    $(document).trigger('nestedfield:added', ['meal', $field])    
+    $(document).trigger('nestedfield:added', ['meal', $field, $parent])    
 
     return false
 
@@ -85,25 +86,21 @@ $(document).ready ->
 
     return false
 
-  $(document).on 'nestedfield:added', (e, type, field) ->
+  $(document).on 'nestedfield:added', (e, type, field, parent) ->
     if type == 'meal'
-      handleAddedMeal(field)
+      handleMealListChange(parent)
 
   $(document).on 'nestedfield:removed', (e, type, field, parent) ->
     if type == 'meal'
-      handleRemovedMeal(field, parent)
+      handleMealListChange(parent)
 
-  handleAddedMeal = (element) ->
-    dayIndex = parseInt(element.parent().attr('data-day-index'))
-    changeMealIndexes(element.parent().children(), dayIndex)
-
-  handleRemovedMeal = (element, parent) ->
-    dayIndex = parseInt(parent.attr('data-day-index'))
-    changeMealIndexes(parent.children(), dayIndex)
-
-  changeMealIndexes = (elements, dayIndex) ->
+  # Takes a list of meals, of which each meal will have its 'name' attribute updated to the correct day and meal index.
+  # I.e. 'days[0][1][name]' becomes 'days[0][0][name]' when the previous meal is removed.
+  handleMealListChange = (mealList) ->
+    dayIndex = parseInt(mealList.attr('data-day-index'))
     mealIndex = -1
-    elements.each (i, meal) ->
+
+    mealList.children().each (i, meal) ->
       if $(meal).is('li.meal')
         mealIndex++
         $(meal).find('[data-meal-form-element="true"]').each (j, formElement) ->
