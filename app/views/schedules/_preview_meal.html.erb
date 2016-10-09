@@ -8,48 +8,44 @@
   <% meal_tags = meal[:tags] if meal.key?(:tags) %>
 <% end %>
 
-<div class="meal" data-day-index="<%= day_index %>">
+<div class="meal-info">
+  <% if defined?(recipe) %>
+    <span class="recipe-image"><%= image_tag(recipe.result_image.url(:thumb)) %></span>
+    <span class="recipe-name"><%= recipe.name %></span>
+  <% else %>
+    <span class="recipe-image"><%= image_tag(default_recipe_image_url) %></span>      
+    <span class="recipe-name font-italic text-warning">Geen maaltijd gevonden</span>
+  <% end %>
 
-  <div class="meal-info">
-    <% if defined?(recipe) %>
-      <span class="recipe-image"><%= image_tag(recipe.result_image.url(:thumb)) %></span>
-      <span class="recipe-name"><%= recipe.name %></span>
-    <% else %>
-      <span class="recipe-image"><%= image_tag(default_recipe_image_url) %></span>      
-      <span class="recipe-name font-italic text-warning">Geen maaltijd gevonden</span>
+  <div class="btn-group pull-right meal-controls" role="group">
+    <a href="#" class="btn btn-info" title="Pas maaltijd instellingen aan" name="change-meal-settings"><%= fa_icon('pencil') %></a>
+    <a href="#" class="btn btn-warning" title="Vervang gerecht" name="replace-meal"><%= fa_icon('refresh') %></a>
+    <a href="#" class="btn btn-danger" title="Verwijder maaltijd" name="remove-meal-from-day"><%= fa_icon('times') %></a>
+  </div>
+</div>
+
+<div class="meal-settings">
+  <hr></hr>
+
+  <input type="hidden" name="days[<%= day_index %>][<%= meal_index %>][recipe_id]" value="<%= defined?(recipe) ? recipe.id : '' %>" data-meal-form-element="true">
+
+  <div class="form-group">
+    <div class="input-group name">
+      <div class="input-group-addon">Maaltijd naam</div>
+      <input type="text" name="days[<%= day_index %>][<%= meal_index %>][name]" placeholder="<%= meal_name %>" value="<%= meal_name %>" data-meal-form-element="true" class="form-control">
+    </div>
+  </div>
+
+  <strong>Tags</strong>
+  <p class="text-muted">De maaltijd moet één of meer van deze tags bevatten.</p>
+
+  <div class="form-group row tags">
+    <% meal_tags.each do |tag| %>
+      <%= render partial: 'preview_tag', locals: {selection: tag, day: day_index, meal: meal_index} %>
     <% end %>
 
-    <div class="btn-group pull-right meal-controls" role="group">
-      <a href="#" class="btn btn-info" title="Pas maaltijd instellingen aan" name="change-meal-settings"><%= fa_icon('pencil') %></a>
-      <a href="#" class="btn btn-warning" title="Vervang gerecht" name="replace-meal"><%= fa_icon('refresh') %></a>
-      <a href="#" class="btn btn-danger" title="Verwijder maaltijd" name="remove-meal"><%= fa_icon('times') %></a>
-    </div>
+    <div name="new-tag-field" hidden><%= render partial: 'preview_tag', locals: {day: day_index, meal: meal_index} %></div>
   </div>
 
-  <div class="meal-settings">
-    <hr></hr>
-
-    <input type="hidden" name="days[<%= day_index %>][<%= meal_index %>][recipe_id]" value="<%= defined?(recipe) ? recipe.id : '' %>">
-
-    <div class="form-group">
-      <div class="input-group name">
-        <div class="input-group-addon">Maaltijd naam</div>
-        <input type="text" name="days[<%= day_index %>][<%= meal_index %>][name]" placeholder="<%= meal_name %>" value="<%= meal_name %>" class="form-control">
-      </div>
-    </div>
-
-    <strong>Tags</strong>
-    <p class="text-muted">De maaltijd moet één of meer van deze tags bevatten.</p>
-
-    <div class="form-group row tags">
-      <% meal_tags.each do |tag| %>
-        <%= render partial: 'preview_tag', locals: {selection: tag, day: day_index, meal: meal_index} %>
-      <% end %>
-
-      <div name="new-tag-field" hidden><%= render partial: 'preview_tag', locals: {day: day_index, meal: meal_index} %></div>
-    </div>
-
-    <a href="#" name="add-tag" class="btn btn-outline-info form-control <%= (household_tags.empty?) ? 'disabled' : '' %>" <%= (household_tags.empty?) ? 'disabled' : '' %>>Voeg tag toe</a>
-  </div>
-
+  <a href="#" name="add-tag" class="btn btn-outline-info form-control <%= (household_tags.empty?) ? 'disabled' : '' %>" <%= (household_tags.empty?) ? 'disabled' : '' %>>Voeg tag toe</a>
 </div>

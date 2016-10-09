@@ -2,7 +2,7 @@
 <hr></hr>
 
 <h2><%= @schedule.name %></h2>
-<p class="text-muted"><%= @schedule.from %> - <%= @schedule.till %></p>
+<p class="text-muted"><%= @schedule.from.strftime('%e %B %Y') %> - <%= @schedule.till.strftime('%e %B %Y') %></p>
 <hr></hr>
 
 <h4>Planning</h4>
@@ -10,7 +10,9 @@
 <% @days.each do |day_index, day| %>
   <div class="card">
     <div class="card-header">
-      Dag <%= day_index %>
+      <% meal_date = @schedule.from + (day_index - 1).days %>
+      <%= meal_date.strftime('%A') %> <%= meal_date.strftime('%e %B %Y') %>
+      <span class="pull-right text-muted">Dag <%= day_index %></span>
     </div>
 
     <div class="card-block">

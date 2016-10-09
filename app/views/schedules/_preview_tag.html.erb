@@ -7,6 +7,6 @@
     <span class="input-group-btn">
       <a href="#" class="btn btn-danger btn-sm" title="Verwijder tag" name="remove-tag"><%= fa_icon('times') %></a>
     </span>
-    <%= collection_select("days[#{day_index}][#{meal_index}][tags]", '', household_tags, :id, :name, {:prompt => 'Kies tag', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control form-control-sm'}) %>
+    <%= collection_select("days[#{day_index}][#{meal_index}][tags]", '', household_tags, :id, :name, {:prompt => 'Kies tag', :selected => (defined? selection) ? selection : nil}, {:class => 'form-control form-control-sm', 'data-meal-form-element' => 'true'}) %>
   </div>
 </div>

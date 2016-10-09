@@ -6,8 +6,11 @@ $(document).ready ->
   # Adds a new meal field
   $(document).on 'click vclick', 'a[name="add-meal"]', (e) ->
     e.preventDefault()
-    $($('#new-meal-field').html()).insertAfter($(this))
+
+    $field = $($('#new-meal-field').html()).insertAfter($(this))
+
     return false
+
   # Removes meal field
   $(document).on 'click vclick', 'a[name="remove-meal"]', (e) ->
     e.preventDefault()
@@ -19,6 +22,7 @@ $(document).ready ->
   # Adds tag field to meal
   $(document).on 'click vclick', 'a[name="add-tag"]', (e) ->
     e.preventDefault()
+
     $newTagField = $(this).prev().find('[name="new-tag-field"]')
     $newTagFieldHtml = $($newTagField.html())
     $field = $newTagFieldHtml.insertBefore($newTagField)
@@ -26,24 +30,42 @@ $(document).ready ->
     $(document).trigger('nestedfield:added', [$field, 'tag'])
 
     return false
-
-  $(document).on 'nestedfield:added', (e, field, type) ->
-    #
-
+  
   $(document).on 'click vclick', 'a[name="change-meal-settings"]', (e) ->
     e.preventDefault()
+
     $(this).parent().parent().next().toggle()    
     return false
 
   $(document).on 'click vclick', 'a[name="add-meal-to-day"]', (e) ->
     e.preventDefault()
+
     $li = $(this).parent()
     $($('#add-meal-button').html()).insertAfter($li)
-    $($('#new-meal-field').html()).insertAfter($li)
+    $field = $($('#new-meal-field').html()).insertAfter($li)
+
+    $(document).trigger('nestedfield:added', ['meal', $field])    
+
+    return false
+
+  $(document).on 'click vclick', 'a[name="remove-meal-from-day"]', (e) ->
+    e.preventDefault()
+
+    $(this).parent().parent().parent().prev().remove()
+    $field = $(this).parent().parent().parent()
+    $parent = $field.parent()
+    
+    # $(document).trigger('nestedfield:beforeremove', ['meal', $field])
+
+    $field.remove()
+
+    $(document).trigger('nestedfield:removed', ['meal', $field, $parent])
+
     return false
 
   $(document).on 'click vclick', '#schedule-preview-activate-edit-view', (e) ->
     e.preventDefault()
+
     $(this).removeClass('btn-secondary btn-primary').addClass('btn-primary')
     $('#schedule-preview-activate-overview').removeClass('btn-primary btn-secondary').addClass('btn-secondary')
 
@@ -54,6 +76,7 @@ $(document).ready ->
 
   $(document).on 'click vclick', '#schedule-preview-activate-overview', (e) ->
     e.preventDefault()
+
     $(this).removeClass('btn-secondary btn-primary').addClass('btn-primary')
     $('#schedule-preview-activate-edit-view').removeClass('btn-primary btn-secondary').addClass('btn-secondary')
 
@@ -61,3 +84,38 @@ $(document).ready ->
       $(element).hide()
 
     return false
+
+  $(document).on 'nestedfield:added', (e, type, field) ->
+    if type == 'meal'
+      handleAddedMeal(field)
+
+  $(document).on 'nestedfield:removed', (e, type, field, parent) ->
+    if type == 'meal'
+      handleRemovedMeal(field, parent)
+
+  handleAddedMeal = (element) ->
+    dayIndex = parseInt(element.parent().attr('data-day-index'))
+    changeMealIndexes(element.parent().children(), dayIndex)
+
+  handleRemovedMeal = (element, parent) ->
+    dayIndex = parseInt(parent.attr('data-day-index'))
+    changeMealIndexes(parent.children(), dayIndex)
+
+  changeMealIndexes = (elements, dayIndex) ->
+    mealIndex = -1
+    elements.each (i, meal) ->
+      if $(meal).is('li.meal')
+        mealIndex++
+        $(meal).find('[data-meal-form-element="true"]').each (j, formElement) ->
+          setFieldNameIndexes($(formElement), dayIndex, mealIndex)
+
+  # Takes an element that is an input, and alters its 'name' attribute to match the given ones.
+  setFieldNameIndexes = (element, dayIndex, mealIndex) ->
+    nameAttr = element.attr('name')
+    # Name looks like this, for example: 'days[0][0][tags]'.
+    # This part finds the second occurence of the ']' character and returns the position of it (nthIndexOf is a custom String prototype declared in application.js).
+    # So that determines the length of the important bit of the name attribute, i.e. 'days[0][0]'.
+    # That is the part we will be manipulating. We want to be able to change that bit without caring about the stuff that comes after.
+    lengthOfBaseName = nameAttr.nthIndexOf(']', 2) + 1 # Do +1 in order to leave out the ']' itself
+    nameAttrResult = "days[#{dayIndex}][#{mealIndex}]" + nameAttr.substring(lengthOfBaseName, nameAttr.length)
+    $(element).attr('name', nameAttrResult)
