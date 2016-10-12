@@ -9,24 +9,11 @@
   }
 }
 
-.schedules.schedules-preview {
+.schedules.schedules-preview,
+.schedules.schedules-edit {
   .meal {
     .meal-info {
-      .recipe-image {
-        width: 100px;
-        height: 40px;
-        overflow: hidden;
-
-        img {
-          width: inherit;
-          height: inherit;
-          object-fit: cover;
-        }
-      }
-
-      .recipe-name {
-        margin-left: 15px;
-      }
+      @extend .schedules.schedules-show;
     }
 
     .meal-settings {
