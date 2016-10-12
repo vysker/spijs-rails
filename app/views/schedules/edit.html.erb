@@ -1,4 +1,4 @@
-<h1>Planning voorbeeld</h1>
+<h1>Planning wijzigen</h1>
 <hr></hr>
 
 <%= form_for @schedule, url: {action: 'update'} do |f| %>
@@ -49,7 +49,9 @@
   <% @days.each do |day_index, day| %>
     <div class="card">
       <div class="card-header">
-        Dag <%= day_index %>
+        <% meal_date = @schedule.from + (day_index).days %>
+        <%= meal_date.strftime('%A') %> <%= meal_date.strftime('%e %B %Y') %>
+        <span class="pull-right text-muted">Dag <%= day_index + 1 %></span>
       </div>
       <div class="card-block">
         <ul class="list-group list-group-flush" data-day-index="<%= day_index %>">

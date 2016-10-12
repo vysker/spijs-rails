@@ -1,6 +1,8 @@
-<div class="show_recipe">
+<div class="row">
   <div class="col-md-4">
     <%= image_tag @recipe.result_image.url, {:class => 'result-image'} %>
+    <br><br>
+    <a href="/recipes/<%= @recipe.id %>/edit" class="btn btn-block btn-primary">Recept aanpassen</a>
   </div>
 
   <div class="col-md-8 content">

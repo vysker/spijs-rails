@@ -1,6 +1,14 @@
-<h1>Huishoudens</h1>
+<div class="clearfix">
+  <div class="pull-lg-left">
+    <h1>Huishoudens</h1>
+  </div>
 
-<a href="/households/new" class="btn btn-primary">Nieuw huishouden aanmaken</a>
+  <div class="pull-lg-right">
+    <a href="/households/new" class="btn btn-primary">Nieuw huishouden aanmaken</a>
+  </div>
+</div>
+
+<hr></hr>
 
 <% unless @households.empty? %>
 <table class="table table-striped">
@@ -10,12 +18,12 @@
   </tr>
   <% @households.each do |h| %>
     <tr>
-      <td><%= h.name %><% if @active_household_id == h.id %> (Actief)<% end %></td>
+      <td><%= h.name %><% if @active_household_id == h.id %><span class="text-muted"> - Actief</span><% end %></td>
       <td>
-        <%= link_to('Verlaten', leave_household_path(h.id), {:class => 'btn btn-secondary', :method => :post, :confirm => 'Weet u zeker dat u het huishouden wilt verlaten?'}) %>
+        <%= link_to(fa_icon('sign-out') << ' Verlaten', leave_household_path(h.id), {:class => 'btn btn-warning', :method => :post, :confirm => 'Weet u zeker dat u het huishouden wilt verlaten?'}) %>
 
         <% if @active_household_id != h.id %>
-          <%= link_to('Zet op actief', set_active_household_path(h.id), {:class => 'btn btn-secondary', :method => :post}) %>
+          <%= link_to('Zet op actief', set_active_household_path(h.id), {:class => 'btn btn-success', :method => :post}) %>
         <% end %>
       </td>
     </tr>

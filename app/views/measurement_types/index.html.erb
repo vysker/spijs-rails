@@ -1,6 +1,15 @@
-<h1>Meeteenheden</h1>
+<div class="clearfix">
+  <div class="pull-lg-left">
+    <h1>Meeteenheden</h1>
+    <h6 class="text-muted"><%= @household.name %></h6>
+  </div>
 
-<a href="/measurement_types/new" class="btn btn-primary">Nieuwe meeteenheid toevoegen</a>
+  <div class="pull-lg-right">
+    <a href="/measurement_types/new" class="btn btn-primary">Nieuwe meeteenheid toevoegen</a>
+  </div>
+</div>
+
+<hr></hr>
 
 <table class="table table-striped">
   <tr>
@@ -11,8 +20,8 @@
     <tr>
       <td><%= mt.name %></td>
       <td>
-        <%= link_to('Wijzigen', edit_measurement_type_path(mt.id), {:class => 'btn btn-secondary'}) %>
-        <%= link_to('Verwijderen', measurement_type_path(mt.id), {:class => 'btn btn-danger', :method => :delete, :confirm => 'Weet je zeker dat je deze meeteenheid wilt verwijderen?'}) %>
+        <%= link_to(fa_icon('pencil'), edit_measurement_type_path(mt.id), {:class => 'btn btn-warning'}) %>
+        <%= link_to(fa_icon('times'), measurement_type_path(mt.id), {:class => 'btn btn-danger', :method => :delete, :confirm => 'Weet je zeker dat je deze meeteenheid wilt verwijderen?'}) %>
       </td>
     </tr>
   <% end %>

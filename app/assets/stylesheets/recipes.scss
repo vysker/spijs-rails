@@ -15,11 +15,11 @@ table.recipes td.description {
 
 table.recipes td.actions {
   width: 130px;
-}
-
-table.recipes td.actions .view {
-  width: 94%;
-  margin-top: 5px;
+  
+  .view {
+    width: 94%;
+    margin-top: 5px;
+  }
 }
 
 .result-image-cell {

@@ -1,6 +1,14 @@
-<h1>Ingredienten</h1>
+<div class="clearfix">
+  <div class="pull-lg-left">
+    <h1>Ingredienten</h1>
+  </div>
 
-<a href="/ingredients/new" class="btn btn-primary">Nieuw ingredient toevoegen</a>
+  <div class="pull-lg-right">
+    <a href="/ingredients/new" class="btn btn-primary">Nieuw ingredient toevoegen</a>
+  </div>
+</div>
+
+<hr></hr>
 
 <table class="table table-striped">
   <tr>
@@ -11,8 +19,8 @@
     <tr>
       <td><%= i.name %></td>
       <td>
-        <%= link_to('Wijzigen', edit_ingredient_path(i.id), {:class => 'btn btn-secondary'}) %>
-        <%= link_to('Verwijderen', ingredient_path(i.id), {:class => 'btn btn-danger', :method => :delete, :confirm => 'Weet je zeker dat je dit ingredient wilt verwijderen?'}) %>
+        <%= link_to(fa_icon('pencil'), edit_ingredient_path(i.id), {:class => 'btn btn-warning'}) %>
+        <%= link_to(fa_icon('times'), ingredient_path(i.id), {:class => 'btn btn-danger', :method => :delete, :confirm => 'Weet je zeker dat je dit ingredient wilt verwijderen?'}) %>
       </td>
     </tr>
   <% end %>

@@ -56,6 +56,8 @@ class ApplicationController < ActionController::Base
         flash[:error] = 'Er is geen huishouden gekozen. U kunt pas aan de slag wanneer u deelneemt aan een huishouden en deze op <b>actief</b> zet.'
         redirect_to '/' # TODO: Redirect to 'households'
       end
+
+      @household = Household.find(current_user.active_household)
     end
 
     def recipe_from_tags tags
