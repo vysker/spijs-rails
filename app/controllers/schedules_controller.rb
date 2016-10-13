@@ -11,7 +11,7 @@ class SchedulesController < ApplicationController
     @schedule = Schedule.includes(:schedule_meals).find(params[:id])
     @days = {}
 
-    if @schedule && in_household(@schedule.household_id)
+    if @schedule && am_in_household?(@schedule.household_id)
       @schedule.schedule_meals.sort_by{ |sm| [sm.day, sm.meal] }.each do |meal|
         @days[meal.day] = [] unless @days[meal.day]
         @days[meal.day].push(*meal)
@@ -86,7 +86,7 @@ class SchedulesController < ApplicationController
     @schedule = Schedule.includes(:schedule_meals).find(params[:id])
     @days = {}
 
-    if @schedule && in_household(@schedule.household_id)
+    if @schedule && am_in_household?(@schedule.household_id)
       # Sort the schedule meals by day, then meal. So the array will be sorted like:
       # day 1 meal 1, day 1 meal 2, day 2 meal 1, day meal 2, etc.
       @schedule.schedule_meals.sort_by{ |sm| [sm.day, sm.meal] }.each do |meal|
@@ -104,7 +104,7 @@ class SchedulesController < ApplicationController
   def update
     @schedule = Schedule.includes(:schedule_meals).find(params[:id])
 
-    unless @schedule && in_household(@schedule.household_id)
+    unless @schedule && am_in_household?(@schedule.household_id)
       flash[:error] = 'Je hebt geen toestemming om deze planning te wijzigen.'      
       redirect_to '/schedules' and return
     end
@@ -171,7 +171,7 @@ class SchedulesController < ApplicationController
   def destroy
     @schedule = Schedule.find(params[:id])
 
-    if @schedule && in_household(@schedule.household_id)
+    if @schedule && am_in_household?(@schedule.household_id)
       @schedule.destroy
       flash[:notice] = "Planning '#{@schedule.name}' is verwijderd."
     else

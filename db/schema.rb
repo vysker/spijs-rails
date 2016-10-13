@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20161001114948) do
+ActiveRecord::Schema.define(version: 20161013112921) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -28,6 +28,16 @@ ActiveRecord::Schema.define(version: 20161001114948) do
   add_index "groceries", ["household_id"], name: "index_groceries_on_household_id", using: :btree
   add_index "groceries", ["ingredient_id"], name: "index_groceries_on_ingredient_id", using: :btree
   add_index "groceries", ["measurement_type_id"], name: "index_groceries_on_measurement_type_id", using: :btree
+
+  create_table "household_invites", force: :cascade do |t|
+    t.datetime "created_at",   null: false
+    t.datetime "updated_at",   null: false
+    t.integer  "household_id"
+    t.integer  "user_id"
+  end
+
+  add_index "household_invites", ["household_id"], name: "index_household_invites_on_household_id", using: :btree
+  add_index "household_invites", ["user_id"], name: "index_household_invites_on_user_id", using: :btree
 
   create_table "household_users", force: :cascade do |t|
     t.datetime "created_at",   null: false
@@ -189,6 +199,8 @@ ActiveRecord::Schema.define(version: 20161001114948) do
   add_foreign_key "groceries", "households", on_update: :cascade, on_delete: :cascade
   add_foreign_key "groceries", "ingredients", on_update: :cascade, on_delete: :cascade
   add_foreign_key "groceries", "measurement_types", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "household_invites", "households", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "household_invites", "users", on_update: :cascade, on_delete: :cascade
   add_foreign_key "household_users", "households", on_update: :cascade, on_delete: :cascade
   add_foreign_key "household_users", "users", on_update: :cascade, on_delete: :cascade
   add_foreign_key "households", "users", column: "owner", on_update: :cascade, on_delete: :nullify

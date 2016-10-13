@@ -40,8 +40,8 @@
           <strong>Ingredienten</strong>
 
             <div class="form-group">
-              <% @ingredients.each do |ingredient| %>
-                <%= render partial: 'ingredient', locals: {ingredient_id: ingredient.ingredient_id, amount: ingredient.amount, measurement_type_id: ingredient.measurement_type_id} %>
+              <% @recipe.recipe_ingredients.each do |recipe_ingredient| %>
+                <%= render partial: 'ingredient', locals: {ingredient_id: recipe_ingredient.ingredient_id, amount: recipe_ingredient.amount, measurement_type_id: recipe_ingredient.measurement_type_id} %>
               <% end %>
 
               <div id="new-ingredient-field" hidden><%= render partial: 'ingredient' %></div>
@@ -57,8 +57,8 @@
           <% unless household_tags.empty? %>
 
             <div class="form-group row tags">
-              <% @tags.each do |tag| %>
-                <%= render partial: 'tag', locals: {selection: tag.id} %>
+              <% @recipe.recipe_tags.each do |recipe_tag| %>
+                <%= render partial: 'tag', locals: {selection: recipe_tag.tag.id} %>
               <% end %>
 
               <div id="new-tag-field" hidden><%= render partial: 'tag' %></div>
@@ -79,8 +79,8 @@
           <strong>Stappen</strong>
 
             <div class="form-group">
-              <% @steps.each do |step| %>
-                <%= render partial: 'step', locals: {text: step.text} %>
+              <% @recipe.recipe_steps.each do |recipe_step| %>
+                <%= render partial: 'step', locals: {text: recipe_step.text} %>
               <% end %>
 
               <div id="new-step-field" hidden><%= render partial: 'step' %></div>

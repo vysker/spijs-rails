@@ -8,15 +8,12 @@ class RecipesController < ApplicationController
   end
 
   def show
-    @recipe = Recipe.find(params[:id])
-    unless @recipe && in_household(@recipe.household_id)
+    @recipe = Recipe.includes(recipe_ingredients: :measurement_type).includes(:recipe_tags, :recipe_steps).find(params[:id])
+    unless @recipe && am_in_household?(@recipe.household_id)
       flash[:error] = 'U maakt geen deel uit van dit huishouden.'
       redirect_to '/recipes'
     end
-
-    @ingredients = RecipeIngredient.includes(:measurement_type).where(recipe_id: @recipe.id)
-    @tags = RecipeTag.includes(:tag).where(recipe_id: @recipe.id)
-    @steps = RecipeStep.where(recipe_id: @recipe.id)
+    
     render template: 'recipes/show'
   end
 
@@ -70,20 +67,17 @@ class RecipesController < ApplicationController
   end
 
   def edit
-    unless in_household(params[:id])
+    unless am_in_household?(params[:id])
       flash[:error] = 'U maakt geen deel uit van dit huishouden.'
     end
 
-    @recipe = Recipe.find(params[:id])
-    @ingredients = RecipeIngredient.where(recipe_id: params[:id])
-    @steps = RecipeStep.where(recipe_id: params[:id])
-    @tags = RecipeTag.where(recipe_id: params[:id])
+    @recipe = Recipe.includes(:recipe_ingredients, :recipe_steps, :recipe_tags).find(params[:id])
     render template: 'recipes/edit'
   end
 
   def update
     @recipe = Recipe.find(params[:id])
-    if @recipe && in_household(@recipe.household_id)
+    if @recipe && am_in_household?(@recipe.household_id)
       Recipe.transaction do
         # Unfortunately CarrierWave (file upload gem) doesn't work when calling @recipe.update_attributes.
         # So we're resorting to the assign_attributes method instead

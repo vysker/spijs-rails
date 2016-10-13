@@ -2,11 +2,11 @@ Rails.application.routes.draw do
   devise_for :users
   root to: 'home#index'
 
+  get 'invites/index' => 'application#pending_invites'
+
   resources :ingredients
   resources :tags
   resources :measurement_types
-
-  post 'schedules/preview', controller: 'schedules#preview'
 
   resources :recipes do
     collection do
@@ -15,8 +15,8 @@ Rails.application.routes.draw do
   end
 
   resources :schedules do
-    member do
-      # post 'preview'
+    collection do
+      post :preview
     end
   end
   
@@ -28,6 +28,11 @@ Rails.application.routes.draw do
       delete 'leave_and_destroy'
     end
 
-    # resources :household_users
+    resources :household_users do
+      collection do
+        post 'invite'
+        delete 'kick'
+      end
+    end
   end
 end

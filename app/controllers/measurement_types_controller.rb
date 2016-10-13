@@ -1,7 +1,5 @@
 class MeasurementTypesController < ApplicationController
 
-  before_action :require_active_household
-
   def index
     @measurement_types = MeasurementType.all
     render template: 'measurement_types/index'

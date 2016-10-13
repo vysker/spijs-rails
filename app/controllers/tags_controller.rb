@@ -9,7 +9,7 @@ class TagsController < ApplicationController
 
   def show
     @tag = Tag.find(params[:id])
-    unless @tag && in_household(@tag.household_id)
+    unless @tag && am_in_household?(@tag.household_id)
       flash[:error] = 'U maakt geen deel uit van dit huishouden.'
       redirect_to '/tags'
     end
@@ -35,7 +35,7 @@ class TagsController < ApplicationController
   end
 
   def edit
-    unless in_household(params[:id])
+    unless am_in_household?(params[:id])
       flash[:error] = 'U maakt geen deel uit van dit huishouden.'      
     end
 
@@ -45,7 +45,7 @@ class TagsController < ApplicationController
 
   def update
     @tag = Tag.find(params[:id])
-    if @tag && in_household(@tag.household_id)
+    if @tag && am_in_household?(@tag.household_id)
       @tag.update_attributes(tag_params)
       
       flash[:notice] = 'Tag bijgewerkt.'

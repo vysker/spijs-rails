@@ -11,31 +11,31 @@
 
     <hr>
 
-    <% unless @ingredients.empty? %>
+    <% unless @recipe.recipe_ingredients.empty? %>
       <h3 class="h3">Ingredienten</h3>
       <dl class="row">
-        <% @ingredients.each do |ingredient| %>
-          <dt class="col-sm-2"><%= ingredient.ingredient.name %></dt>
-          <dd class="col-sm-10"><%= ingredient.amount %> <%= ingredient.measurement_type.name %></dd>
+        <% @recipe.recipe_ingredients.each do |recipe_ingredient| %>
+          <dt class="col-sm-2"><%= recipe_ingredient.ingredient.name %></dt>
+          <dd class="col-sm-10"><%= recipe_ingredient.amount %> <%= recipe_ingredient.measurement_type.name %></dd>
         <% end %>
       </dl>
     <% end %>
 
-    <% unless @tags.empty? %>
+    <% unless @recipe.recipe_tags.empty? %>
       <h3 class="h3">Tags</h3>
-      <% @tags.each do |tag| %>
-        <span class="tag tag-default"><%= tag.tag.name %></span>
+      <% @recipe.recipe_tags.each do |recipe_tag| %>
+        <span class="tag tag-default"><%= recipe_tag.tag.name %></span>
       <% end %>
     <% end %>
 
     <hr>
 
-    <% unless @steps.empty? %>
+    <% unless @recipe.recipe_steps.empty? %>
       <h3 class="h3">Bereidingswijze</h3>
       <dl class="row">
-        <% @steps.each_with_index do |step, index| %>
-          <dt class="col-sm-2">Stap <%= (index + 1) %></dt>
-          <dd class="col-sm-10"><%= step.text %></dd>
+        <% @recipe.recipe_steps.each_with_index do |recipe_step, step_index| %>
+          <dt class="col-sm-2">Stap <%= (step_index + 1) %></dt>
+          <dd class="col-sm-10"><%= recipe_step.text %></dd>
         <% end %>
       </dl>
     <% else %>

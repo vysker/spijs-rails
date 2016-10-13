@@ -15,7 +15,19 @@ class ApplicationController < ActionController::Base
       return nil
     end
 
-    def in_household household_id
+    def user_in_household?(user_id, household_id)
+      household_user = HouseholdUser.where(user_id: user_id, household_id: household_id)
+
+      return household_user.present?
+
+      # if household_user
+      #   return true
+      # end
+
+      # return false
+    end
+
+    def am_in_household?(household_id)
       household_user = HouseholdUser.where(user_id: current_user.id, household_id: household_id)
 
       if household_user
@@ -33,7 +45,7 @@ class ApplicationController < ActionController::Base
       return households
     end
 
-    def is_household_owner? household_id
+    def am_household_owner? household_id
       household = Household.find(household_id)
 
       if household && household.owner == current_user.id
@@ -54,10 +66,16 @@ class ApplicationController < ActionController::Base
     def require_active_household
       unless has_active_household?
         flash[:error] = 'Er is geen huishouden gekozen. U kunt pas aan de slag wanneer u deelneemt aan een huishouden en deze op <b>actief</b> zet.'
-        redirect_to '/' # TODO: Redirect to 'households'
+        redirect_to '/' and return # TODO: Redirect to 'households'
       end
 
-      @household = Household.find(current_user.active_household)
+      @active_household = Household.find(current_user.active_household)
+    end
+
+    def pending_invites
+      @household_invites = HouseholdInvite.where(user_id: current_user.id)
+
+      render template: 'invites/index'
     end
 
     def recipe_from_tags tags
@@ -75,6 +93,10 @@ class ApplicationController < ActionController::Base
       end
 
       return matches
+    end
+
+    def redirect_back
+      redirect_to(session.delete(:return_to)) and return
     end
 
 end

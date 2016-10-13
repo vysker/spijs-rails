@@ -20,7 +20,8 @@
     <tr>
       <td><%= h.name %><% if @active_household_id == h.id %><span class="text-muted"> - Actief</span><% end %></td>
       <td>
-        <%= link_to(fa_icon('sign-out') << ' Verlaten', leave_household_path(h.id), {:class => 'btn btn-warning', :method => :post, :confirm => 'Weet u zeker dat u het huishouden wilt verlaten?'}) %>
+        <%= link_to(fa_icon('sign-out'), leave_household_path(h.id), {:class => 'btn btn-warning', :method => :post, :confirm => 'Weet u zeker dat u het huishouden wilt verlaten?'}) %>
+        <%= link_to(fa_icon('eye'), household_path(h.id), {:class => 'btn btn-info', :method => :get}) %>
 
         <% if @active_household_id != h.id %>
           <%= link_to('Zet op actief', set_active_household_path(h.id), {:class => 'btn btn-success', :method => :post}) %>

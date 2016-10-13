@@ -2,17 +2,29 @@ class HouseholdsController < ApplicationController
 
   def index
     @households = my_households
-
-    # TODO: Distinguish duplicate household names with unique identifier (e.g. date created, location, owner, etc.)
     
-    @active_household = nil
     @active_household_id = -1
     if has_active_household?
-      @active_household = Household.find(current_user.active_household)
-      @active_household_id = @active_household.id      
+      @active_household_id = current_user.active_household
     end
 
     render template: 'households/index'
+  end
+
+  def show
+    unless am_in_household?(params[:id])
+      flash[:error] = 'Je bent geen lid van dit huishouden.'
+      redirect_to '/households' and return
+    end
+
+    @household = Household.includes(:household_users).find(params[:id])
+    if @household
+      @am_owner = am_household_owner?(@household.id)
+      render template: 'households/show' and return
+    end
+
+    flash[:error] = 'Dit huishouden bestaat niet.'
+    redirect_to '/household'
   end
 
   def new
@@ -40,22 +52,15 @@ class HouseholdsController < ApplicationController
     redirect_to '/households'
   end
 
-  def invite
-    # If user_exists && not in_household
-    # Then add to invite table
-    # Else
-    # Error
-  end
-
   def join
-    # If invited
+    # If (on_invite_list and i_am_the_invitee) or is_public_household
     # Then add to household_users
     # Else
     # Do nothing 
   end
 
   def leave
-    if in_household(params[:id])
+    if am_in_household?(params[:id])
       household_user = HouseholdUser.where(user_id: current_user.id, id: params[:id])
 
       if household_user
@@ -76,7 +81,7 @@ class HouseholdsController < ApplicationController
   end
 
   def leave_and_destroy
-    if is_household_owner?(params[:id])
+    if am_household_owner?(params[:id])
       Household.destroy(params[:id])
       # Are the household_users properly cascaded?      
       flash[:notice] = 'U heeft het huishouden verlaten en verwijderd.'
@@ -88,7 +93,7 @@ class HouseholdsController < ApplicationController
   end
 
   def set_active
-    if in_household(params[:id])
+    if am_in_household?(params[:id])
       current_user.active_household = params[:id]
       current_user.save
 

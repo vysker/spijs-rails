@@ -6,11 +6,13 @@
 #   cities = City.create([{ name: 'Chicago' }, { name: 'Copenhagen' }])
 #   Mayor.create(name: 'Emanuel', city: cities.first)
 
-user = User.new({first_name: 'Jan', family_name: 'Janssen', email: 'jan@janssen.nl', password: '1234'})
-user.save(:validate => false)
+jan = User.new({first_name: 'Jan', family_name: 'Janssen', email: 'jan@janssen.nl', password: '1234'})
+jan.save(:validate => false)
+janneke = User.new({first_name: 'Janneke', family_name: 'Janssen', email: 'janneke@janssen.nl', password: '1234'})
+janneke.save(:validate => false)
 
-hh = Household.create({name: 'Janssens', owner: user.id})
-HouseholdUser.create({household_id: hh.id, user_id: user.id})
+hh = Household.create({name: 'Janssens', owner: jan.id})
+HouseholdUser.create({household_id: hh.id, user_id: jan.id})
 
 measurement_types = []
 measurement_types.push(MeasurementType.create({name: 'Stuks', short_name: 'st'}))

@@ -1,0 +1,58 @@
+<div class="clearfix">
+	<div class="pull-lg-left">
+		<h1>Huishouden</h1>
+		<p class="text-muted"><%= @household.name %></p>
+	</div>
+
+	<div class="pull-lg-right">
+		<%= link_to('Mensen uitnodigen', new_household_household_user_path(@household.id), {:class => 'btn btn-primary'}) %>
+	</div>
+</div>
+
+<hr></hr>
+
+<% unless @household.household_invites.empty? %>
+	<h2>Uitgenodigde personen</h2>
+	<table class="table table-striped">
+		<tr>
+			<th>Persoon</th>
+			<th>Acties</th>
+		</tr>
+		<% @household.household_invites.each do |hhi| %>
+			<tr>
+				<td>
+					<%= hhi.user.email %>
+				</td>
+				<td>
+					<% if @am_owner && !is_me?(hhi.user) %>
+						<%= link_to(fa_icon('times'), uninvite_household_household_users_path(:user_id => hhi.user.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat je #{hhi.user.email} uit het huishouden wilt verwijderen?"}}) %>
+					<% end %>
+				</td>
+			</tr>
+			<% end %>
+	</table>
+<% end %>
+
+<% unless @household.household_users.empty? %>
+	<h2>Personen</h2>
+	<table class="table table-striped">
+		<tr>
+			<th>Persoon</th>
+			<th>Acties</th>
+		</tr>
+		<% @household.household_users.each do |hhu| %>
+			<tr>
+				<td>
+					<%= hhu.user.email %>
+				</td>
+				<td>
+					<% if @am_owner && !is_me?(hhu.user) %>
+						<%= link_to(fa_icon('times'), kick_household_household_users_path(:user_id => hhu.user.id), {:class => 'btn btn-danger', :method => 'delete', :data => {:confirm => "Weet je zeker dat je #{hhu.user.email} uit het huishouden wilt verwijderen?"}}) %>
+					<% end %>
+				</td>
+			</tr>
+			<% end %>
+	</table>
+<% else %>
+	<p>Geen personen in dit huishouden.</p>
+<% end %>

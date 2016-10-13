@@ -32,4 +32,8 @@ module ApplicationHelper
     return '/images/recipe_placeholder_w_600.png'
   end
 
+  def is_me?(user)
+    return user && user.id == current_user.id
+  end
+
 end
